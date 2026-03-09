@@ -1,0 +1,573 @@
+{
+  "devices": [
+    {
+      "id": "dev-001",
+      "name": "ThermoMixer C",
+      "type": "incubator",
+      "manufacturer": "Eppendorf",
+      "model": "ThermoMixer C",
+      "status": "busy",
+      "location": "Lab A - Bench 1",
+      "lastMaintenance": "2024-01-01T00:00:00Z",
+      "nextMaintenance": "2024-04-01T00:00:00Z",
+      "metrics": {
+        "temperature": 37.2,
+        "targetTemperature": 37.0,
+        "rpm": 300,
+        "utilization": 85,
+        "uptime": 720
+      },
+      "capabilities": ["heating", "cooling", "mixing"],
+      "currentExperiment": "exp-001",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-002",
+      "name": "Centrifuge 5425",
+      "type": "centrifuge",
+      "manufacturer": "Eppendorf",
+      "model": "5425",
+      "status": "online",
+      "location": "Lab A - Bench 2",
+      "lastMaintenance": "2023-12-15T00:00:00Z",
+      "nextMaintenance": "2024-03-15T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "rpm": 0,
+        "utilization": 45,
+        "uptime": 2160
+      },
+      "capabilities": ["refrigerated", "high-speed"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-003",
+      "name": "CrystalFarm 80",
+      "type": "crystallization",
+      "manufacturer": "Douglas Instruments",
+      "model": "CrystalFarm 80",
+      "status": "busy",
+      "location": "Lab B - Room 101",
+      "lastMaintenance": "2024-01-05T00:00:00Z",
+      "nextMaintenance": "2024-04-05T00:00:00Z",
+      "metrics": {
+        "temperature": 4.1,
+        "targetTemperature": 4.0,
+        "humidity": 65,
+        "utilization": 92,
+        "uptime": 480
+      },
+      "capabilities": ["temperature-control", "imaging"],
+      "currentExperiment": "exp-002",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-004",
+      "name": "Rock Imager 1000",
+      "type": "imaging",
+      "manufacturer": "Formulatrix",
+      "model": "Rock Imager 1000",
+      "status": "online",
+      "location": "Lab B - Room 101",
+      "lastMaintenance": "2023-11-20T00:00:00Z",
+      "nextMaintenance": "2024-02-20T00:00:00Z",
+      "metrics": {
+        "temperature": 20.0,
+        "utilization": 30,
+        "uptime": 4320
+      },
+      "capabilities": ["uv-imaging", "visible-imaging", "automation"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-005",
+      "name": "Echo 650",
+      "type": "liquid-handler",
+      "manufacturer": "Beckman Coulter",
+      "model": "Echo 650",
+      "status": "online",
+      "location": "Lab C - Automation Suite",
+      "lastMaintenance": "2024-01-10T00:00:00Z",
+      "nextMaintenance": "2024-04-10T00:00:00Z",
+      "metrics": {
+        "temperature": 22.5,
+        "utilization": 60,
+        "uptime": 1200,
+        "platesProcessed": 156
+      },
+      "capabilities": ["acoustic-dispensing", "high-throughput"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-006",
+      "name": "EnVision 2105",
+      "type": "plate-reader",
+      "manufacturer": "PerkinElmer",
+      "model": "EnVision 2105",
+      "status": "busy",
+      "location": "Lab C - Automation Suite",
+      "lastMaintenance": "2023-12-28T00:00:00Z",
+      "nextMaintenance": "2024-03-28T00:00:00Z",
+      "metrics": {
+        "temperature": 37.0,
+        "utilization": 78,
+        "uptime": 960,
+        "readsCompleted": 892
+      },
+      "capabilities": ["absorbance", "fluorescence", "luminescence"],
+      "currentExperiment": "exp-003",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-007",
+      "name": "Cytomat 2C",
+      "type": "incubator",
+      "manufacturer": "Thermo Fisher",
+      "model": "Cytomat 2C",
+      "status": "online",
+      "location": "Lab C - Automation Suite",
+      "lastMaintenance": "2024-01-08T00:00:00Z",
+      "nextMaintenance": "2024-04-08T00:00:00Z",
+      "metrics": {
+        "temperature": 37.0,
+        "co2": 5.0,
+        "humidity": 95,
+        "utilization": 55,
+        "uptime": 1680
+      },
+      "capabilities": ["co2-control", "humidity-control", "automated-access"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-008",
+      "name": "Q Exactive HF-X",
+      "type": "mass-spectrometer",
+      "manufacturer": "Thermo Fisher",
+      "model": "Q Exactive HF-X",
+      "status": "busy",
+      "location": "Lab D - Mass Spec Room",
+      "lastMaintenance": "2024-01-12T00:00:00Z",
+      "nextMaintenance": "2024-04-12T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "vacuum": 1e-9,
+        "utilization": 88,
+        "uptime": 600,
+        "samplesAnalyzed": 234
+      },
+      "capabilities": ["high-resolution", "ms-ms", "proteomics"],
+      "currentExperiment": "exp-004",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-009",
+      "name": "Infinite M200 Pro",
+      "type": "plate-reader",
+      "manufacturer": "Tecan",
+      "model": "Infinite M200 Pro",
+      "status": "busy",
+      "location": "Lab A - Bench 3",
+      "lastMaintenance": "2023-12-20T00:00:00Z",
+      "nextMaintenance": "2024-03-20T00:00:00Z",
+      "metrics": {
+        "temperature": 37.0,
+        "utilization": 72,
+        "uptime": 840
+      },
+      "capabilities": ["multi-mode", "temperature-control"],
+      "currentExperiment": "exp-005",
+      "health": "warning",
+      "alerts": ["Temperature calibration due"]
+    },
+    {
+      "id": "dev-010",
+      "name": "ChemiDoc MP",
+      "type": "imaging",
+      "manufacturer": "Bio-Rad",
+      "model": "ChemiDoc MP",
+      "status": "online",
+      "location": "Lab A - Dark Room",
+      "lastMaintenance": "2024-01-02T00:00:00Z",
+      "nextMaintenance": "2024-04-02T00:00:00Z",
+      "metrics": {
+        "temperature": 20.0,
+        "utilization": 25,
+        "uptime": 2880
+      },
+      "capabilities": ["chemiluminescence", "fluorescence", "colorimetric"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-011",
+      "name": "Magnetic Stirrer",
+      "type": "stirrer",
+      "manufacturer": "IKA",
+      "model": "RCT Basic",
+      "status": "online",
+      "location": "Lab E - Synthesis Hood",
+      "lastMaintenance": "2023-11-15T00:00:00Z",
+      "nextMaintenance": "2024-02-15T00:00:00Z",
+      "metrics": {
+        "temperature": 25.0,
+        "rpm": 0,
+        "utilization": 40,
+        "uptime": 5040
+      },
+      "capabilities": ["heating", "stirring"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-012",
+      "name": "UV-Vis Spectrophotometer",
+      "type": "spectrophotometer",
+      "manufacturer": "Shimadzu",
+      "model": "UV-2600",
+      "status": "online",
+      "location": "Lab E - Analytical Bench",
+      "lastMaintenance": "2024-01-05T00:00:00Z",
+      "nextMaintenance": "2024-04-05T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "utilization": 35,
+        "uptime": 2160
+      },
+      "capabilities": ["uv-vis", "quantification"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-013",
+      "name": "NovaSeq 6000",
+      "type": "sequencer",
+      "manufacturer": "Illumina",
+      "model": "NovaSeq 6000",
+      "status": "busy",
+      "location": "Lab F - Sequencing Suite",
+      "lastMaintenance": "2024-01-10T00:00:00Z",
+      "nextMaintenance": "2024-04-10T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "flowCellTemp": 4.0,
+        "utilization": 95,
+        "uptime": 480,
+        "readsGenerated": 1567890123
+      },
+      "capabilities": ["high-throughput", "paired-end", "single-end"],
+      "currentExperiment": "exp-007",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-014",
+      "name": "UV-1800",
+      "type": "spectrophotometer",
+      "manufacturer": "Shimadzu",
+      "model": "UV-1800",
+      "status": "offline",
+      "location": "Lab A - Bench 4",
+      "lastMaintenance": "2023-10-01T00:00:00Z",
+      "nextMaintenance": "2024-01-01T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "utilization": 0,
+        "uptime": 0
+      },
+      "capabilities": ["uv-vis"],
+      "currentExperiment": null,
+      "health": "critical",
+      "alerts": ["Calibration overdue - maintenance required"]
+    },
+    {
+      "id": "dev-015",
+      "name": "BD FACSymphony A5",
+      "type": "flow-cytometer",
+      "manufacturer": "BD Biosciences",
+      "model": "FACSymphony A5",
+      "status": "online",
+      "location": "Lab G - Flow Cytometry",
+      "lastMaintenance": "2024-01-08T00:00:00Z",
+      "nextMaintenance": "2024-04-08T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "fluidicsPressure": 15.0,
+        "utilization": 65,
+        "uptime": 1440,
+        "samplesAnalyzed": 89
+      },
+      "capabilities": ["multi-color", "high-parameter", "cell-sorting"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-016",
+      "name": "QuantStudio 7 Pro",
+      "type": "qpcr",
+      "manufacturer": "Thermo Fisher",
+      "model": "QuantStudio 7 Pro",
+      "status": "busy",
+      "location": "Lab A - PCR Room",
+      "lastMaintenance": "2024-01-03T00:00:00Z",
+      "nextMaintenance": "2024-04-03T00:00:00Z",
+      "metrics": {
+        "temperature": 72.5,
+        "blockTemp": 72.5,
+        "utilization": 80,
+        "uptime": 720
+      },
+      "capabilities": ["real-time", "multiplex", "genotyping"],
+      "currentExperiment": "exp-011",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-017",
+      "name": "Talos F200X",
+      "type": "electron-microscope",
+      "manufacturer": "Thermo Fisher",
+      "model": "Talos F200X",
+      "status": "online",
+      "location": "Lab H - EM Suite",
+      "lastMaintenance": "2023-12-28T00:00:00Z",
+      "nextMaintenance": "2024-03-28T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "vacuum": 1e-6,
+        "voltage": 120,
+        "utilization": 45,
+        "uptime": 1920
+      },
+      "capabilities": ["tem", "stem", "eds"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-018",
+      "name": "Operetta CLS",
+      "type": "imaging",
+      "manufacturer": "Revvity",
+      "model": "Operetta CLS",
+      "status": "online",
+      "location": "Lab I - Imaging Suite",
+      "lastMaintenance": "2024-01-06T00:00:00Z",
+      "nextMaintenance": "2024-04-06T00:00:00Z",
+      "metrics": {
+        "temperature": 37.0,
+        "co2": 5.0,
+        "utilization": 50,
+        "uptime": 1680
+      },
+      "capabilities": ["confocal", "live-cell", "high-content"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-019",
+      "name": "AVANCE NEO 600",
+      "type": "nmr",
+      "manufacturer": "Bruker",
+      "model": "AVANCE NEO 600",
+      "status": "busy",
+      "location": "Lab J - NMR Suite",
+      "lastMaintenance": "2024-01-14T00:00:00Z",
+      "nextMaintenance": "2024-04-14T00:00:00Z",
+      "metrics": {
+        "temperature": 18.0,
+        "fieldStrength": 14.1,
+        "utilization": 85,
+        "uptime": 360,
+        "samplesAnalyzed": 45
+      },
+      "capabilities": ["high-resolution", "multi-nuclear", "cryoprobe"],
+      "currentExperiment": "exp-014",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-020",
+      "name": "UltiMate 3000",
+      "type": "hplc",
+      "manufacturer": "Thermo Fisher",
+      "model": "UltiMate 3000",
+      "status": "online",
+      "location": "Lab K - Chromatography",
+      "lastMaintenance": "2024-01-04T00:00:00Z",
+      "nextMaintenance": "2024-04-04T00:00:00Z",
+      "metrics": {
+        "temperature": 25.0,
+        "pressure": 50,
+        "flowRate": 1.0,
+        "utilization": 55,
+        "uptime": 2400
+      },
+      "capabilities": ["uv-detection", "fraction-collection", "binary-pump"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-021",
+      "name": "QIAcube Connect",
+      "type": "liquid-handler",
+      "manufacturer": "Qiagen",
+      "model": "QIAcube Connect",
+      "status": "online",
+      "location": "Lab A - Prep Room",
+      "lastMaintenance": "2024-01-09T00:00:00Z",
+      "nextMaintenance": "2024-04-09T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "utilization": 40,
+        "uptime": 1800
+      },
+      "capabilities": ["dna-extraction", "rna-extraction", "purification"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-022",
+      "name": "LSM 980",
+      "type": "microscope",
+      "manufacturer": "Zeiss",
+      "model": "LSM 980",
+      "status": "busy",
+      "location": "Lab I - Imaging Suite",
+      "lastMaintenance": "2024-01-11T00:00:00Z",
+      "nextMaintenance": "2024-04-11T00:00:00Z",
+      "metrics": {
+        "temperature": 37.0,
+        "co2": 5.0,
+        "utilization": 75,
+        "uptime": 600
+      },
+      "capabilities": ["confocal", "airyscan", "live-cell"],
+      "currentExperiment": "exp-017",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-023",
+      "name": "BD FACSAria Fusion",
+      "type": "cell-sorter",
+      "manufacturer": "BD Biosciences",
+      "model": "FACSAria Fusion",
+      "status": "online",
+      "location": "Lab G - Flow Cytometry",
+      "lastMaintenance": "2024-01-07T00:00:00Z",
+      "nextMaintenance": "2024-04-07T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "pressure": 70,
+        "utilization": 35,
+        "uptime": 2160
+      },
+      "capabilities": ["high-speed-sorting", "sterile-sorting", "index-sorting"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-024",
+      "name": "QuantStudio 12K Flex",
+      "type": "qpcr",
+      "manufacturer": "Thermo Fisher",
+      "model": "QuantStudio 12K Flex",
+      "status": "busy",
+      "location": "Lab A - PCR Room",
+      "lastMaintenance": "2023-12-30T00:00:00Z",
+      "nextMaintenance": "2024-03-30T00:00:00Z",
+      "metrics": {
+        "temperature": 25.0,
+        "utilization": 70,
+        "uptime": 960
+      },
+      "capabilities": ["high-throughput", "real-time", "openarray"],
+      "currentExperiment": "exp-019",
+      "health": "warning",
+      "alerts": ["Software update available"]
+    },
+    {
+      "id": "dev-025",
+      "name": "Liberty Blue 2.0",
+      "type": "synthesizer",
+      "manufacturer": "CEM",
+      "model": "Liberty Blue 2.0",
+      "status": "busy",
+      "location": "Lab E - Synthesis Hood",
+      "lastMaintenance": "2024-01-13T00:00:00Z",
+      "nextMaintenance": "2024-04-13T00:00:00Z",
+      "metrics": {
+        "temperature": 90.0,
+        "pressure": 50,
+        "utilization": 90,
+        "uptime": 480
+      },
+      "capabilities": ["microwave", "peptide-synthesis", "automated"],
+      "currentExperiment": "exp-020",
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-026",
+      "name": "BioLector Pro",
+      "type": "bioreactor",
+      "manufacturer": "Beckman Coulter",
+      "model": "BioLector Pro",
+      "status": "online",
+      "location": "Lab L - Microbiology",
+      "lastMaintenance": "2024-01-05T00:00:00Z",
+      "nextMaintenance": "2024-04-05T00:00:00Z",
+      "metrics": {
+        "temperature": 37.0,
+        "rpm": 800,
+        "humidity": 80,
+        "utilization": 45,
+        "uptime": 1440
+      },
+      "capabilities": ["online-monitoring", "microtiter", "aeration"],
+      "currentExperiment": null,
+      "health": "good",
+      "alerts": []
+    },
+    {
+      "id": "dev-027",
+      "name": "Sunrise",
+      "type": "plate-reader",
+      "manufacturer": "Tecan",
+      "model": "Sunrise",
+      "status": "busy",
+      "location": "Lab A - Bench 5",
+      "lastMaintenance": "2023-12-25T00:00:00Z",
+      "nextMaintenance": "2024-03-25T00:00:00Z",
+      "metrics": {
+        "temperature": 22.0,
+        "utilization": 68,
+        "uptime": 840
+      },
+      "capabilities": ["absorbance", "endpoint", "kinetic"],
+      "currentExperiment": "exp-022",
+      "health": "good",
+      "alerts": []
+    }
+  ]
+}

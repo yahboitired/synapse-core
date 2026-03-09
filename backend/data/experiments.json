@@ -1,0 +1,615 @@
+{
+  "experiments": [
+    {
+      "id": "exp-001",
+      "name": "CRISPR Gene Editing - Batch A",
+      "description": "Testing CRISPR-Cas9 efficiency on human cell lines for therapeutic applications",
+      "type": "genetic",
+      "status": "running",
+      "priority": "high",
+      "createdAt": "2024-01-15T08:00:00Z",
+      "startedAt": "2024-01-15T09:30:00Z",
+      "completedAt": null,
+      "progress": 67,
+      "researcher": "user-001",
+      "deviceIds": ["dev-001", "dev-002"],
+      "workflowId": "wf-001",
+      "parameters": {
+        "temperature": 37.0,
+        "duration": 7200,
+        "sampleCount": 96
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 1247
+      },
+      "logs": [
+        {"timestamp": "2024-01-15T09:30:00Z", "level": "info", "message": "Experiment started"},
+        {"timestamp": "2024-01-15T10:15:00Z", "level": "info", "message": "CRISPR injection completed"},
+        {"timestamp": "2024-01-15T11:30:00Z", "level": "info", "message": "Incubation phase active"}
+      ]
+    },
+    {
+      "id": "exp-002",
+      "name": "Protein Crystallization Study",
+      "description": "Crystallization of novel protein structures for X-ray diffraction analysis",
+      "type": "structural",
+      "status": "completed",
+      "priority": "medium",
+      "createdAt": "2024-01-10T14:00:00Z",
+      "startedAt": "2024-01-10T15:00:00Z",
+      "completedAt": "2024-01-12T09:00:00Z",
+      "progress": 100,
+      "researcher": "user-002",
+      "deviceIds": ["dev-003", "dev-004"],
+      "workflowId": "wf-002",
+      "parameters": {
+        "temperature": 4.0,
+        "ph": 7.4,
+        "concentration": 15.5
+      },
+      "results": {
+        "successRate": 85.5,
+        "dataPoints": 892,
+        "crystalsFormed": 42
+      },
+      "logs": [
+        {"timestamp": "2024-01-10T15:00:00Z", "level": "info", "message": "Experiment started"},
+        {"timestamp": "2024-01-12T09:00:00Z", "level": "info", "message": "Experiment completed successfully"}
+      ]
+    },
+    {
+      "id": "exp-003",
+      "name": "Drug Compound Screening",
+      "description": "High-throughput screening of 10,000 compounds for anti-cancer activity",
+      "type": "screening",
+      "status": "pending",
+      "priority": "high",
+      "createdAt": "2024-01-16T10:00:00Z",
+      "startedAt": null,
+      "completedAt": null,
+      "progress": 0,
+      "researcher": "user-003",
+      "deviceIds": ["dev-005", "dev-006", "dev-007"],
+      "workflowId": "wf-003",
+      "parameters": {
+        "plateCount": 104,
+        "compoundsPerPlate": 96,
+        "incubationTime": 48
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 0
+      },
+      "logs": []
+    },
+    {
+      "id": "exp-004",
+      "name": "Mass Spectrometry Analysis",
+      "description": "LC-MS/MS analysis of metabolomic samples from patient cohort",
+      "type": "analytical",
+      "status": "running",
+      "priority": "medium",
+      "createdAt": "2024-01-14T11:00:00Z",
+      "startedAt": "2024-01-14T13:00:00Z",
+      "completedAt": null,
+      "progress": 45,
+      "researcher": "user-004",
+      "deviceIds": ["dev-008"],
+      "workflowId": "wf-004",
+      "parameters": {
+        "ionizationMode": "ESI",
+        "massRange": "50-2000",
+        "resolution": 30000
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 4567
+      },
+      "logs": [
+        {"timestamp": "2024-01-14T13:00:00Z", "level": "info", "message": "Mass spec initialized"},
+        {"timestamp": "2024-01-14T13:30:00Z", "level": "info", "message": "Sample queue loaded"}
+      ]
+    },
+    {
+      "id": "exp-005",
+      "name": "Cell Culture Viability Test",
+      "description": "MTT assay to assess cell viability under various treatment conditions",
+      "type": "cellular",
+      "status": "paused",
+      "priority": "low",
+      "createdAt": "2024-01-13T09:00:00Z",
+      "startedAt": "2024-01-13T10:00:00Z",
+      "completedAt": null,
+      "progress": 30,
+      "researcher": "user-005",
+      "deviceIds": ["dev-009", "dev-010"],
+      "workflowId": "wf-005",
+      "parameters": {
+        "cellLine": "HeLa",
+        "treatmentDuration": 24,
+        "replicates": 6
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 180
+      },
+      "logs": [
+        {"timestamp": "2024-01-13T10:00:00Z", "level": "info", "message": "Experiment started"},
+        {"timestamp": "2024-01-13T12:00:00Z", "level": "warning", "message": "Temperature fluctuation detected - experiment paused"}
+      ]
+    },
+    {
+      "id": "exp-006",
+      "name": "Nanoparticle Synthesis",
+      "description": "Synthesis and characterization of gold nanoparticles for drug delivery",
+      "type": "synthesis",
+      "status": "completed",
+      "priority": "medium",
+      "createdAt": "2024-01-08T08:00:00Z",
+      "startedAt": "2024-01-08T09:00:00Z",
+      "completedAt": "2024-01-09T16:00:00Z",
+      "progress": 100,
+      "researcher": "user-001",
+      "deviceIds": ["dev-011", "dev-012"],
+      "workflowId": "wf-006",
+      "parameters": {
+        "reactionTemp": 100,
+        "stirringSpeed": 600,
+        "reducingAgent": "sodium citrate"
+      },
+      "results": {
+        "successRate": 92.0,
+        "dataPoints": 234,
+        "particleSize": "25nm"
+      },
+      "logs": [
+        {"timestamp": "2024-01-08T09:00:00Z", "level": "info", "message": "Synthesis started"},
+        {"timestamp": "2024-01-09T16:00:00Z", "level": "info", "message": "Synthesis completed - particles characterized"}
+      ]
+    },
+    {
+      "id": "exp-007",
+      "name": "RNA Sequencing Run",
+      "description": "Next-generation sequencing of RNA samples from treated cells",
+      "type": "sequencing",
+      "status": "running",
+      "priority": "high",
+      "createdAt": "2024-01-15T07:00:00Z",
+      "startedAt": "2024-01-15T08:00:00Z",
+      "completedAt": null,
+      "progress": 78,
+      "researcher": "user-006",
+      "deviceIds": ["dev-013"],
+      "workflowId": "wf-007",
+      "parameters": {
+        "readLength": 150,
+        "coverage": 30,
+        "sampleCount": 24
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 1567890
+      },
+      "logs": [
+        {"timestamp": "2024-01-15T08:00:00Z", "level": "info", "message": "Sequencing run started"},
+        {"timestamp": "2024-01-15T20:00:00Z", "level": "info", "message": "Cluster generation complete"}
+      ]
+    },
+    {
+      "id": "exp-008",
+      "name": "Enzyme Kinetics Study",
+      "description": "Michaelis-Menten kinetics analysis of novel enzyme variant",
+      "type": "biochemical",
+      "status": "failed",
+      "priority": "medium",
+      "createdAt": "2024-01-11T10:00:00Z",
+      "startedAt": "2024-01-11T11:00:00Z",
+      "completedAt": "2024-01-11T14:30:00Z",
+      "progress": 0,
+      "researcher": "user-007",
+      "deviceIds": ["dev-014"],
+      "workflowId": "wf-008",
+      "parameters": {
+        "substrateRange": "0.1-10mM",
+        "temperature": 25,
+        "ph": 7.5
+      },
+      "results": {
+        "successRate": 0,
+        "dataPoints": 0,
+        "error": "Equipment malfunction - spectrophotometer calibration failed"
+      },
+      "logs": [
+        {"timestamp": "2024-01-11T11:00:00Z", "level": "info", "message": "Experiment started"},
+        {"timestamp": "2024-01-11T14:30:00Z", "level": "error", "message": "Spectrophotometer calibration failed - experiment aborted"}
+      ]
+    },
+    {
+      "id": "exp-009",
+      "name": "Flow Cytometry Analysis",
+      "description": "Multi-parameter flow cytometry for immune cell profiling",
+      "type": "analytical",
+      "status": "completed",
+      "priority": "high",
+      "createdAt": "2024-01-09T09:00:00Z",
+      "startedAt": "2024-01-09T10:00:00Z",
+      "completedAt": "2024-01-09T15:00:00Z",
+      "progress": 100,
+      "researcher": "user-008",
+      "deviceIds": ["dev-015"],
+      "workflowId": "wf-009",
+      "parameters": {
+        "panelSize": 12,
+        "eventsPerSample": 100000,
+        "compensation": true
+      },
+      "results": {
+        "successRate": 96.5,
+        "dataPoints": 2500000,
+        "populationsIdentified": 8
+      },
+      "logs": [
+        {"timestamp": "2024-01-09T10:00:00Z", "level": "info", "message": "Flow cytometry started"},
+        {"timestamp": "2024-01-09T15:00:00Z", "level": "info", "message": "Analysis complete - 8 cell populations identified"}
+      ]
+    },
+    {
+      "id": "exp-010",
+      "name": "Western Blot Validation",
+      "description": "Protein expression validation using western blot technique",
+      "type": "proteomic",
+      "status": "pending",
+      "priority": "low",
+      "createdAt": "2024-01-16T14:00:00Z",
+      "startedAt": null,
+      "completedAt": null,
+      "progress": 0,
+      "researcher": "user-002",
+      "deviceIds": ["dev-002", "dev-010"],
+      "workflowId": "wf-010",
+      "parameters": {
+        "gelPercentage": 10,
+        "primaryAntibody": "anti-p53",
+        "exposureTime": 300
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 0
+      },
+      "logs": []
+    },
+    {
+      "id": "exp-011",
+      "name": "qPCR Gene Expression",
+      "description": "Quantitative PCR analysis of gene expression changes",
+      "type": "genetic",
+      "status": "running",
+      "priority": "high",
+      "createdAt": "2024-01-15T12:00:00Z",
+      "startedAt": "2024-01-15T13:00:00Z",
+      "completedAt": null,
+      "progress": 55,
+      "researcher": "user-009",
+      "deviceIds": ["dev-016"],
+      "workflowId": "wf-011",
+      "parameters": {
+        "genes": ["GAPDH", "ACTB", "TP53", "BCL2"],
+        "replicates": 3,
+        "cycles": 40
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 576
+      },
+      "logs": [
+        {"timestamp": "2024-01-15T13:00:00Z", "level": "info", "message": "qPCR run started"},
+        {"timestamp": "2024-01-15T15:00:00Z", "level": "info", "message": "Cycle 22 of 40 complete"}
+      ]
+    },
+    {
+      "id": "exp-012",
+      "name": "Electron Microscopy Imaging",
+      "description": "TEM imaging of cellular ultrastructure under stress conditions",
+      "type": "imaging",
+      "status": "completed",
+      "priority": "medium",
+      "createdAt": "2024-01-07T08:00:00Z",
+      "startedAt": "2024-01-07T09:00:00Z",
+      "completedAt": "2024-01-08T17:00:00Z",
+      "progress": 100,
+      "researcher": "user-010",
+      "deviceIds": ["dev-017"],
+      "workflowId": "wf-012",
+      "parameters": {
+        "magnification": 50000,
+        "voltage": 120,
+        "sampleCount": 15
+      },
+      "results": {
+        "successRate": 88.0,
+        "dataPoints": 45,
+        "imagesAcquired": 45
+      },
+      "logs": [
+        {"timestamp": "2024-01-07T09:00:00Z", "level": "info", "message": "TEM session started"},
+        {"timestamp": "2024-01-08T17:00:00Z", "level": "info", "message": "Imaging complete - 45 high-quality images acquired"}
+      ]
+    },
+    {
+      "id": "exp-013",
+      "name": "Toxicity Screening Assay",
+      "description": "Cytotoxicity screening of environmental chemical compounds",
+      "type": "screening",
+      "status": "pending",
+      "priority": "high",
+      "createdAt": "2024-01-17T09:00:00Z",
+      "startedAt": null,
+      "completedAt": null,
+      "progress": 0,
+      "researcher": "user-003",
+      "deviceIds": ["dev-009", "dev-018"],
+      "workflowId": "wf-013",
+      "parameters": {
+        "compoundCount": 500,
+        "concentrationRange": "0.01-100uM",
+        "cellLine": "HepG2"
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 0
+      },
+      "logs": []
+    },
+    {
+      "id": "exp-014",
+      "name": "NMR Spectroscopy",
+      "description": "NMR structural analysis of synthesized organic compounds",
+      "type": "analytical",
+      "status": "running",
+      "priority": "medium",
+      "createdAt": "2024-01-14T08:00:00Z",
+      "startedAt": "2024-01-14T09:00:00Z",
+      "completedAt": null,
+      "progress": 82,
+      "researcher": "user-004",
+      "deviceIds": ["dev-019"],
+      "workflowId": "wf-014",
+      "parameters": {
+        "frequency": 600,
+        "solvent": "DMSO-d6",
+        "scans": 256
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 65536
+      },
+      "logs": [
+        {"timestamp": "2024-01-14T09:00:00Z", "level": "info", "message": "NMR acquisition started"},
+        {"timestamp": "2024-01-14T16:00:00Z", "level": "info", "message": "Scan 210 of 256 complete"}
+      ]
+    },
+    {
+      "id": "exp-015",
+      "name": "Chromatography Purification",
+      "description": "HPLC purification of recombinant protein fractions",
+      "type": "purification",
+      "status": "completed",
+      "priority": "medium",
+      "createdAt": "2024-01-06T10:00:00Z",
+      "startedAt": "2024-01-06T11:00:00Z",
+      "completedAt": "2024-01-06T18:00:00Z",
+      "progress": 100,
+      "researcher": "user-005",
+      "deviceIds": ["dev-020"],
+      "workflowId": "wf-015",
+      "parameters": {
+        "column": "C18",
+        "flowRate": 1.0,
+        "gradient": "5-95% ACN"
+      },
+      "results": {
+        "successRate": 91.0,
+        "dataPoints": 3600,
+        "fractionsCollected": 48
+      },
+      "logs": [
+        {"timestamp": "2024-01-06T11:00:00Z", "level": "info", "message": "HPLC run started"},
+        {"timestamp": "2024-01-06T18:00:00Z", "level": "info", "message": "Purification complete - 48 fractions collected"}
+      ]
+    },
+    {
+      "id": "exp-016",
+      "name": "DNA Extraction Protocol",
+      "description": "Automated genomic DNA extraction from blood samples",
+      "type": "preparation",
+      "status": "pending",
+      "priority": "low",
+      "createdAt": "2024-01-17T11:00:00Z",
+      "startedAt": null,
+      "completedAt": null,
+      "progress": 0,
+      "researcher": "user-006",
+      "deviceIds": ["dev-021"],
+      "workflowId": "wf-016",
+      "parameters": {
+        "sampleCount": 96,
+        "kit": "Qiagen DNeasy",
+        "elutionVolume": 100
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 0
+      },
+      "logs": []
+    },
+    {
+      "id": "exp-017",
+      "name": "Fluorescence Microscopy",
+      "description": "Confocal microscopy for protein localization studies",
+      "type": "imaging",
+      "status": "running",
+      "priority": "high",
+      "createdAt": "2024-01-15T15:00:00Z",
+      "startedAt": "2024-01-15T16:00:00Z",
+      "completedAt": null,
+      "progress": 40,
+      "researcher": "user-007",
+      "deviceIds": ["dev-022"],
+      "workflowId": "wf-017",
+      "parameters": {
+        "channels": ["DAPI", "FITC", "TRITC"],
+        "zStack": true,
+        "slices": 20
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 180,
+        "imagesAcquired": 60
+      },
+      "logs": [
+        {"timestamp": "2024-01-15T16:00:00Z", "level": "info", "message": "Microscopy session started"},
+        {"timestamp": "2024-01-15T18:00:00Z", "level": "info", "message": "Channel 2 imaging in progress"}
+      ]
+    },
+    {
+      "id": "exp-018",
+      "name": "Cell Sorting Experiment",
+      "description": "FACS sorting of GFP-positive cell population",
+      "type": "cellular",
+      "status": "completed",
+      "priority": "high",
+      "createdAt": "2024-01-05T09:00:00Z",
+      "startedAt": "2024-01-05T10:00:00Z",
+      "completedAt": "2024-01-05T14:00:00Z",
+      "progress": 100,
+      "researcher": "user-008",
+      "deviceIds": ["dev-023"],
+      "workflowId": "wf-018",
+      "parameters": {
+        "sortGate": "GFP+",
+        "targetCells": 1000000,
+        "purity": 95
+      },
+      "results": {
+        "successRate": 94.0,
+        "dataPoints": 5000000,
+        "cellsSorted": 1000000
+      },
+      "logs": [
+        {"timestamp": "2024-01-05T10:00:00Z", "level": "info", "message": "Cell sorting started"},
+        {"timestamp": "2024-01-05T14:00:00Z", "level": "info", "message": "Sorting complete - 1M cells collected at 95% purity"}
+      ]
+    },
+    {
+      "id": "exp-019",
+      "name": "Thermal Shift Assay",
+      "description": "Protein thermal stability screening for drug binding",
+      "type": "biochemical",
+      "status": "paused",
+      "priority": "medium",
+      "createdAt": "2024-01-12T10:00:00Z",
+      "startedAt": "2024-01-12T11:00:00Z",
+      "completedAt": null,
+      "progress": 60,
+      "researcher": "user-009",
+      "deviceIds": ["dev-024"],
+      "workflowId": "wf-019",
+      "parameters": {
+        "temperatureRange": "25-95C",
+        "dye": "SYPRO Orange",
+        "compoundCount": 96
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 288
+      },
+      "logs": [
+        {"timestamp": "2024-01-12T11:00:00Z", "level": "info", "message": "Thermal shift assay started"},
+        {"timestamp": "2024-01-12T14:00:00Z", "level": "warning", "message": "Instrument maintenance required - experiment paused"}
+      ]
+    },
+    {
+      "id": "exp-020",
+      "name": "Peptide Synthesis",
+      "description": "Solid-phase peptide synthesis for therapeutic candidate",
+      "type": "synthesis",
+      "status": "running",
+      "priority": "high",
+      "createdAt": "2024-01-14T06:00:00Z",
+      "startedAt": "2024-01-14T07:00:00Z",
+      "completedAt": null,
+      "progress": 88,
+      "researcher": "user-010",
+      "deviceIds": ["dev-025"],
+      "workflowId": "wf-020",
+      "parameters": {
+        "sequence": "ACDEFGHIKLMNPQRSTVWY",
+        "resin": "Rink Amide",
+        "scale": 0.1
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 20,
+        "couplingEfficiency": 99.2
+      },
+      "logs": [
+        {"timestamp": "2024-01-14T07:00:00Z", "level": "info", "message": "Peptide synthesis started"},
+        {"timestamp": "2024-01-15T08:00:00Z", "level": "info", "message": "Residue 18 of 20 coupled successfully"}
+      ]
+    },
+    {
+      "id": "exp-021",
+      "name": "Bacterial Culture Growth",
+      "description": "E. coli growth curve analysis under antibiotic stress",
+      "type": "microbial",
+      "status": "pending",
+      "priority": "low",
+      "createdAt": "2024-01-17T13:00:00Z",
+      "startedAt": null,
+      "completedAt": null,
+      "progress": 0,
+      "researcher": "user-001",
+      "deviceIds": ["dev-026"],
+      "workflowId": "wf-021",
+      "parameters": {
+        "strain": "E. coli BL21",
+        "antibiotic": "ampicillin",
+        "concentration": 100
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 0
+      },
+      "logs": []
+    },
+    {
+      "id": "exp-022",
+      "name": "ELISA Quantification",
+      "description": "Sandwich ELISA for cytokine quantification in serum samples",
+      "type": "immunoassay",
+      "status": "running",
+      "priority": "medium",
+      "createdAt": "2024-01-15T10:00:00Z",
+      "startedAt": "2024-01-15T11:00:00Z",
+      "completedAt": null,
+      "progress": 72,
+      "researcher": "user-002",
+      "deviceIds": ["dev-027"],
+      "workflowId": "wf-022",
+      "parameters": {
+        "analyte": "IL-6",
+        "sampleCount": 40,
+        "standardCurve": "2-fold"
+      },
+      "results": {
+        "successRate": null,
+        "dataPoints": 360
+      },
+      "logs": [
+        {"timestamp": "2024-01-15T11:00:00Z", "level": "info", "message": "ELISA plate prepared"},
+        {"timestamp": "2024-01-16T09:00:00Z", "level": "info", "message": "Color development in progress"}
+      ]
+    }
+  ]
+}

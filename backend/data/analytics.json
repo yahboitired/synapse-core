@@ -1,0 +1,241 @@
+{
+  "overview": {
+    "totalExperiments": 22,
+    "activeExperiments": 8,
+    "completedExperiments": 11,
+    "failedExperiments": 1,
+    "totalDevices": 27,
+    "onlineDevices": 23,
+    "busyDevices": 8,
+    "offlineDevices": 1,
+    "totalUsers": 12,
+    "activeUsers": 12,
+    "totalWorkflows": 10,
+    "runningWorkflows": 4,
+    "completedWorkflows": 5,
+    "failedWorkflows": 1,
+    "dataPointsGenerated": 8923456,
+    "storageUsed": "2.4 TB",
+    "uptime": 99.8
+  },
+  "experimentStats": {
+    "byStatus": {
+      "pending": 4,
+      "running": 8,
+      "paused": 2,
+      "completed": 7,
+      "failed": 1
+    },
+    "byType": {
+      "genetic": 2,
+      "structural": 1,
+      "screening": 2,
+      "analytical": 3,
+      "cellular": 2,
+      "synthesis": 2,
+      "sequencing": 1,
+      "biochemical": 2,
+      "imaging": 2,
+      "purification": 1,
+      "preparation": 1,
+      "microbial": 1,
+      "immunoassay": 1,
+      "proteomic": 1
+    },
+    "byPriority": {
+      "high": 12,
+      "medium": 8,
+      "low": 2
+    },
+    "successRate": 87.5,
+    "averageDuration": 172800,
+    "trend": [
+      {"date": "2024-01-01", "count": 2, "completed": 1},
+      {"date": "2024-01-02", "count": 1, "completed": 1},
+      {"date": "2024-01-03", "count": 0, "completed": 0},
+      {"date": "2024-01-04", "count": 1, "completed": 1},
+      {"date": "2024-01-05", "count": 2, "completed": 2},
+      {"date": "2024-01-06", "count": 1, "completed": 1},
+      {"date": "2024-01-07", "count": 1, "completed": 1},
+      {"date": "2024-01-08", "count": 2, "completed": 1},
+      {"date": "2024-01-09", "count": 2, "completed": 2},
+      {"date": "2024-01-10", "count": 1, "completed": 1},
+      {"date": "2024-01-11", "count": 1, "completed": 0},
+      {"date": "2024-01-12", "count": 1, "completed": 0},
+      {"date": "2024-01-13", "count": 1, "completed": 0},
+      {"date": "2024-01-14", "count": 3, "completed": 0},
+      {"date": "2024-01-15", "count": 4, "completed": 0},
+      {"date": "2024-01-16", "count": 2, "completed": 0}
+    ]
+  },
+  "deviceStats": {
+    "byStatus": {
+      "online": 18,
+      "busy": 8,
+      "offline": 1
+    },
+    "byType": {
+      "incubator": 2,
+      "centrifuge": 1,
+      "crystallization": 1,
+      "imaging": 3,
+      "liquid-handler": 2,
+      "plate-reader": 3,
+      "mass-spectrometer": 1,
+      "spectrophotometer": 2,
+      "sequencer": 1,
+      "flow-cytometer": 1,
+      "qpcr": 2,
+      "electron-microscope": 1,
+      "nmr": 1,
+      "hplc": 1,
+      "microscope": 1,
+      "cell-sorter": 1,
+      "synthesizer": 1,
+      "bioreactor": 1
+    },
+    "utilization": {
+      "average": 62.3,
+      "highest": "NovaSeq 6000 - 95%",
+      "lowest": "ChemiDoc MP - 25%"
+    },
+    "maintenance": {
+      "upcoming": 8,
+      "overdue": 2,
+      "completed": 25
+    },
+    "alerts": {
+      "critical": 1,
+      "warning": 2,
+      "info": 0
+    },
+    "uptimeTrend": [
+      {"date": "2024-01-01", "uptime": 99.9},
+      {"date": "2024-01-02", "uptime": 99.8},
+      {"date": "2024-01-03", "uptime": 99.9},
+      {"date": "2024-01-04", "uptime": 99.7},
+      {"date": "2024-01-05", "uptime": 99.9},
+      {"date": "2024-01-06", "uptime": 99.8},
+      {"date": "2024-01-07", "uptime": 99.9},
+      {"date": "2024-01-08", "uptime": 99.8},
+      {"date": "2024-01-09", "uptime": 99.9},
+      {"date": "2024-01-10", "uptime": 99.7},
+      {"date": "2024-01-11", "uptime": 98.5},
+      {"date": "2024-01-12", "uptime": 99.8},
+      {"date": "2024-01-13", "uptime": 99.9},
+      {"date": "2024-01-14", "uptime": 99.8},
+      {"date": "2024-01-15", "uptime": 99.9},
+      {"date": "2024-01-16", "uptime": 99.8}
+    ]
+  },
+  "workflowStats": {
+    "byStatus": {
+      "pending": 1,
+      "running": 4,
+      "paused": 1,
+      "completed": 5,
+      "failed": 1
+    },
+    "averageCompletionTime": 86400,
+    "successRate": 83.3,
+    "stepsCompleted": 47,
+    "stepsTotal": 52,
+    "byPriority": {
+      "high": 6,
+      "medium": 4,
+      "low": 1
+    },
+    "performance": [
+      {"workflowId": "wf-001", "efficiency": 92},
+      {"workflowId": "wf-002", "efficiency": 95},
+      {"workflowId": "wf-003", "efficiency": 0},
+      {"workflowId": "wf-004", "efficiency": 88},
+      {"workflowId": "wf-005", "efficiency": 45},
+      {"workflowId": "wf-006", "efficiency": 98},
+      {"workflowId": "wf-007", "efficiency": 90},
+      {"workflowId": "wf-008", "efficiency": 0},
+      {"workflowId": "wf-009", "efficiency": 96},
+      {"workflowId": "wf-010", "efficiency": 0}
+    ]
+  },
+  "userStats": {
+    "byRole": {
+      "principal_investigator": 1,
+      "senior_scientist": 3,
+      "research_scientist": 4,
+      "postdoc": 3,
+      "lab_manager": 1,
+      "research_assistant": 1
+    },
+    "byDepartment": {
+      "Molecular Biology": 2,
+      "Structural Biology": 1,
+      "Drug Discovery": 1,
+      "Proteomics": 1,
+      "Cell Biology": 1,
+      "Genomics": 1,
+      "Biochemistry": 1,
+      "Immunology": 1,
+      "Chemical Biology": 1,
+      "Operations": 1
+    },
+    "activity": {
+      "mostActive": "Dr. Emily Watson",
+      "experimentsThisWeek": 8,
+      "loginsToday": 12
+    },
+    "publications": {
+      "total": 69,
+      "thisYear": 8,
+      "citations": 1317
+    }
+  },
+  "systemHealth": {
+    "cpu": {
+      "current": 45,
+      "average": 42,
+      "peak": 78
+    },
+    "memory": {
+      "current": 62,
+      "average": 58,
+      "peak": 85,
+      "total": "64 GB",
+      "used": "39.7 GB"
+    },
+    "storage": {
+      "total": "10 TB",
+      "used": "2.4 TB",
+      "free": "7.6 TB",
+      "percentage": 24
+    },
+    "network": {
+      "inbound": "125 MB/s",
+      "outbound": "89 MB/s",
+      "latency": "12 ms"
+    },
+    "services": {
+      "api": "healthy",
+      "websocket": "healthy",
+      "database": "healthy",
+      "agents": "healthy",
+      "scheduler": "healthy"
+    }
+  },
+  "notifications": {
+    "total": 156,
+    "unread": 23,
+    "byType": {
+      "experiment": 45,
+      "device": 32,
+      "workflow": 28,
+      "system": 51
+    },
+    "byPriority": {
+      "critical": 8,
+      "high": 23,
+      "medium": 67,
+      "low": 58
+    }
+  }
+}

@@ -1,0 +1,698 @@
+{
+  "workflows": [
+    {
+      "id": "wf-001",
+      "name": "CRISPR Gene Editing Workflow",
+      "description": "Complete workflow for CRISPR-Cas9 gene editing experiments",
+      "status": "running",
+      "priority": "high",
+      "createdAt": "2024-01-15T08:00:00Z",
+      "startedAt": "2024-01-15T09:30:00Z",
+      "completedAt": null,
+      "progress": 67,
+      "experimentId": "exp-001",
+      "steps": [
+        {
+          "id": "step-001-1",
+          "name": "Cell Preparation",
+          "description": "Prepare cell cultures for CRISPR transfection",
+          "status": "completed",
+          "order": 1,
+          "duration": 1800,
+          "dependencies": [],
+          "startedAt": "2024-01-15T09:30:00Z",
+          "completedAt": "2024-01-15T10:00:00Z",
+          "deviceId": "dev-001",
+          "parameters": {"cellDensity": 80, "passage": 5}
+        },
+        {
+          "id": "step-001-2",
+          "name": "CRISPR Complex Formation",
+          "description": "Form RNP complexes with Cas9 and guide RNA",
+          "status": "completed",
+          "order": 2,
+          "duration": 900,
+          "dependencies": ["step-001-1"],
+          "startedAt": "2024-01-15T10:00:00Z",
+          "completedAt": "2024-01-15T10:15:00Z",
+          "deviceId": "dev-002",
+          "parameters": {"cas9Conc": 10, "sgrnaConc": 30}
+        },
+        {
+          "id": "step-001-3",
+          "name": "Electroporation",
+          "description": "Deliver CRISPR complexes into cells",
+          "status": "completed",
+          "order": 3,
+          "duration": 600,
+          "dependencies": ["step-001-2"],
+          "startedAt": "2024-01-15T10:15:00Z",
+          "completedAt": "2024-01-15T10:25:00Z",
+          "deviceId": "dev-001",
+          "parameters": {"voltage": 1200, "pulse": 30}
+        },
+        {
+          "id": "step-001-4",
+          "name": "Recovery Incubation",
+          "description": "Allow cells to recover and express edits",
+          "status": "running",
+          "order": 4,
+          "duration": 172800,
+          "dependencies": ["step-001-3"],
+          "startedAt": "2024-01-15T10:25:00Z",
+          "completedAt": null,
+          "deviceId": "dev-001",
+          "parameters": {"temperature": 37, "co2": 5}
+        },
+        {
+          "id": "step-001-5",
+          "name": "Validation PCR",
+          "description": "Verify editing efficiency by PCR",
+          "status": "pending",
+          "order": 5,
+          "duration": 7200,
+          "dependencies": ["step-001-4"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-016",
+          "parameters": {"primers": "validation-set-1"}
+        }
+      ],
+      "logs": [
+        {"timestamp": "2024-01-15T09:30:00Z", "level": "info", "message": "Workflow initiated"},
+        {"timestamp": "2024-01-15T10:25:00Z", "level": "info", "message": "Recovery phase started - 48 hours remaining"}
+      ]
+    },
+    {
+      "id": "wf-002",
+      "name": "Protein Crystallization Pipeline",
+      "description": "Automated protein crystallization and imaging workflow",
+      "status": "completed",
+      "priority": "medium",
+      "createdAt": "2024-01-10T14:00:00Z",
+      "startedAt": "2024-01-10T15:00:00Z",
+      "completedAt": "2024-01-12T09:00:00Z",
+      "progress": 100,
+      "experimentId": "exp-002",
+      "steps": [
+        {
+          "id": "step-002-1",
+          "name": "Protein Concentration",
+          "description": "Concentrate protein to optimal crystallization concentration",
+          "status": "completed",
+          "order": 1,
+          "duration": 3600,
+          "dependencies": [],
+          "startedAt": "2024-01-10T15:00:00Z",
+          "completedAt": "2024-01-10T16:00:00Z",
+          "deviceId": "dev-002",
+          "parameters": {"targetConc": 15.5}
+        },
+        {
+          "id": "step-002-2",
+          "name": "Crystallization Setup",
+          "description": "Set up crystallization screens using vapor diffusion",
+          "status": "completed",
+          "order": 2,
+          "duration": 7200,
+          "dependencies": ["step-002-1"],
+          "startedAt": "2024-01-10T16:00:00Z",
+          "completedAt": "2024-01-10T18:00:00Z",
+          "deviceId": "dev-003",
+          "parameters": {"screens": ["Hampton", "Molecular Dimensions"]}
+        },
+        {
+          "id": "step-002-3",
+          "name": "Crystal Growth Monitoring",
+          "description": "Monitor crystal growth over 48 hours",
+          "status": "completed",
+          "order": 3,
+          "duration": 172800,
+          "dependencies": ["step-002-2"],
+          "startedAt": "2024-01-10T18:00:00Z",
+          "completedAt": "2024-01-12T09:00:00Z",
+          "deviceId": "dev-004",
+          "parameters": {"imagingInterval": 3600}
+        }
+      ],
+      "logs": [
+        {"timestamp": "2024-01-10T15:00:00Z", "level": "info", "message": "Crystallization workflow started"},
+        {"timestamp": "2024-01-12T09:00:00Z", "level": "info", "message": "42 crystals identified - workflow complete"}
+      ]
+    },
+    {
+      "id": "wf-003",
+      "name": "High-Throughput Drug Screening",
+      "description": "Automated compound screening against cancer cell lines",
+      "status": "pending",
+      "priority": "high",
+      "createdAt": "2024-01-16T10:00:00Z",
+      "startedAt": null,
+      "completedAt": null,
+      "progress": 0,
+      "experimentId": "exp-003",
+      "steps": [
+        {
+          "id": "step-003-1",
+          "name": "Compound Plate Preparation",
+          "description": "Prepare compound dilution plates",
+          "status": "pending",
+          "order": 1,
+          "duration": 5400,
+          "dependencies": [],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-005",
+          "parameters": {"compounds": 10000, "dilution": "3-fold"}
+        },
+        {
+          "id": "step-003-2",
+          "name": "Cell Seeding",
+          "description": "Seed cells into assay plates",
+          "status": "pending",
+          "order": 2,
+          "duration": 3600,
+          "dependencies": ["step-003-1"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-005",
+          "parameters": {"cellDensity": 5000}
+        },
+        {
+          "id": "step-003-3",
+          "name": "Compound Addition",
+          "description": "Add compounds to cell plates",
+          "status": "pending",
+          "order": 3,
+          "duration": 7200,
+          "dependencies": ["step-003-2"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-005",
+          "parameters": {"transferVolume": 100}
+        },
+        {
+          "id": "step-003-4",
+          "name": "Incubation",
+          "description": "Incubate plates for 48 hours",
+          "status": "pending",
+          "order": 4,
+          "duration": 172800,
+          "dependencies": ["step-003-3"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-007",
+          "parameters": {"temperature": 37, "co2": 5}
+        },
+        {
+          "id": "step-003-5",
+          "name": "Viability Assay",
+          "description": "Measure cell viability using luminescence",
+          "status": "pending",
+          "order": 5,
+          "duration": 7200,
+          "dependencies": ["step-003-4"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-006",
+          "parameters": {"assay": "CellTiter-Glo"}
+        }
+      ],
+      "logs": []
+    },
+    {
+      "id": "wf-004",
+      "name": "LC-MS/MS Proteomics Workflow",
+      "description": "Complete proteomics sample preparation and analysis",
+      "status": "running",
+      "priority": "medium",
+      "createdAt": "2024-01-14T11:00:00Z",
+      "startedAt": "2024-01-14T13:00:00Z",
+      "completedAt": null,
+      "progress": 45,
+      "experimentId": "exp-004",
+      "steps": [
+        {
+          "id": "step-004-1",
+          "name": "Protein Extraction",
+          "description": "Extract proteins from samples",
+          "status": "completed",
+          "order": 1,
+          "duration": 3600,
+          "dependencies": [],
+          "startedAt": "2024-01-14T13:00:00Z",
+          "completedAt": "2024-01-14T14:00:00Z",
+          "deviceId": "dev-002",
+          "parameters": {"lysisBuffer": "RIPA"}
+        },
+        {
+          "id": "step-004-2",
+          "name": "Trypsin Digestion",
+          "description": "Digest proteins with trypsin",
+          "status": "completed",
+          "order": 2,
+          "duration": 10800,
+          "dependencies": ["step-004-1"],
+          "startedAt": "2024-01-14T14:00:00Z",
+          "completedAt": "2024-01-14T17:00:00Z",
+          "deviceId": "dev-001",
+          "parameters": {"enzymeRatio": 1.50}
+        },
+        {
+          "id": "step-004-3",
+          "name": "Peptide Cleanup",
+          "description": "Clean up peptides using SPE",
+          "status": "completed",
+          "order": 3,
+          "duration": 3600,
+          "dependencies": ["step-004-2"],
+          "startedAt": "2024-01-14T17:00:00Z",
+          "completedAt": "2024-01-14T18:00:00Z",
+          "deviceId": "dev-002",
+          "parameters": {"cartridge": "C18"}
+        },
+        {
+          "id": "step-004-4",
+          "name": "LC-MS/MS Analysis",
+          "description": "Analyze peptides by LC-MS/MS",
+          "status": "running",
+          "order": 4,
+          "duration": 86400,
+          "dependencies": ["step-004-3"],
+          "startedAt": "2024-01-14T18:00:00Z",
+          "completedAt": null,
+          "deviceId": "dev-008",
+          "parameters": {"gradient": "120min", "dda": true}
+        }
+      ],
+      "logs": [
+        {"timestamp": "2024-01-14T13:00:00Z", "level": "info", "message": "Proteomics workflow started"},
+        {"timestamp": "2024-01-14T18:00:00Z", "level": "info", "message": "LC-MS/MS acquisition in progress"}
+      ]
+    },
+    {
+      "id": "wf-005",
+      "name": "MTT Cell Viability Assay",
+      "description": "Standard MTT assay workflow for cytotoxicity testing",
+      "status": "paused",
+      "priority": "low",
+      "createdAt": "2024-01-13T09:00:00Z",
+      "startedAt": "2024-01-13T10:00:00Z",
+      "completedAt": null,
+      "progress": 30,
+      "experimentId": "exp-005",
+      "steps": [
+        {
+          "id": "step-005-1",
+          "name": "Cell Seeding",
+          "description": "Seed cells in 96-well plates",
+          "status": "completed",
+          "order": 1,
+          "duration": 1800,
+          "dependencies": [],
+          "startedAt": "2024-01-13T10:00:00Z",
+          "completedAt": "2024-01-13T10:30:00Z",
+          "deviceId": "dev-005",
+          "parameters": {"density": 5000}
+        },
+        {
+          "id": "step-005-2",
+          "name": "Treatment Addition",
+          "description": "Add treatment compounds",
+          "status": "completed",
+          "order": 2,
+          "duration": 1800,
+          "dependencies": ["step-005-1"],
+          "startedAt": "2024-01-13T10:30:00Z",
+          "completedAt": "2024-01-13T11:00:00Z",
+          "deviceId": "dev-005",
+          "parameters": {"doses": 6}
+        },
+        {
+          "id": "step-005-3",
+          "name": "MTT Incubation",
+          "description": "Incubate with MTT reagent",
+          "status": "paused",
+          "order": 3,
+          "duration": 14400,
+          "dependencies": ["step-005-2"],
+          "startedAt": "2024-01-13T11:00:00Z",
+          "completedAt": null,
+          "deviceId": "dev-009",
+          "parameters": {"mttConc": 0.5}
+        }
+      ],
+      "logs": [
+        {"timestamp": "2024-01-13T10:00:00Z", "level": "info", "message": "MTT assay started"},
+        {"timestamp": "2024-01-13T12:00:00Z", "level": "warning", "message": "Temperature fluctuation - workflow paused"}
+      ]
+    },
+    {
+      "id": "wf-006",
+      "name": "Gold Nanoparticle Synthesis",
+      "description": "Citrate reduction method for gold nanoparticle synthesis",
+      "status": "completed",
+      "priority": "medium",
+      "createdAt": "2024-01-08T08:00:00Z",
+      "startedAt": "2024-01-08T09:00:00Z",
+      "completedAt": "2024-01-09T16:00:00Z",
+      "progress": 100,
+      "experimentId": "exp-006",
+      "steps": [
+        {
+          "id": "step-006-1",
+          "name": "Solution Preparation",
+          "description": "Prepare HAuCl4 and sodium citrate solutions",
+          "status": "completed",
+          "order": 1,
+          "duration": 1800,
+          "dependencies": [],
+          "startedAt": "2024-01-08T09:00:00Z",
+          "completedAt": "2024-01-08T09:30:00Z",
+          "deviceId": "dev-011",
+          "parameters": {"haucl4Conc": 0.25}
+        },
+        {
+          "id": "step-006-2",
+          "name": "Heating",
+          "description": "Heat HAuCl4 solution to boiling",
+          "status": "completed",
+          "order": 2,
+          "duration": 1800,
+          "dependencies": ["step-006-1"],
+          "startedAt": "2024-01-08T09:30:00Z",
+          "completedAt": "2024-01-08T10:00:00Z",
+          "deviceId": "dev-011",
+          "parameters": {"temperature": 100}
+        },
+        {
+          "id": "step-006-3",
+          "name": "Reduction",
+          "description": "Add citrate and reduce gold ions",
+          "status": "completed",
+          "order": 3,
+          "duration": 600,
+          "dependencies": ["step-006-2"],
+          "startedAt": "2024-01-08T10:00:00Z",
+          "completedAt": "2024-01-08T10:10:00Z",
+          "deviceId": "dev-011",
+          "parameters": {"citrateConc": 1.0}
+        },
+        {
+          "id": "step-006-4",
+          "name": "Characterization",
+          "description": "Characterize nanoparticles by UV-Vis and DLS",
+          "status": "completed",
+          "order": 4,
+          "duration": 3600,
+          "dependencies": ["step-006-3"],
+          "startedAt": "2024-01-09T15:00:00Z",
+          "completedAt": "2024-01-09T16:00:00Z",
+          "deviceId": "dev-012",
+          "parameters": {"wavelength": 520}
+        }
+      ],
+      "logs": [
+        {"timestamp": "2024-01-08T09:00:00Z", "level": "info", "message": "Nanoparticle synthesis started"},
+        {"timestamp": "2024-01-09T16:00:00Z", "level": "info", "message": "Synthesis complete - 25nm particles confirmed"}
+      ]
+    },
+    {
+      "id": "wf-007",
+      "name": "RNA-Seq Library Preparation",
+      "description": "Complete RNA sequencing workflow from RNA to data",
+      "status": "running",
+      "priority": "high",
+      "createdAt": "2024-01-15T07:00:00Z",
+      "startedAt": "2024-01-15T08:00:00Z",
+      "completedAt": null,
+      "progress": 78,
+      "experimentId": "exp-007",
+      "steps": [
+        {
+          "id": "step-007-1",
+          "name": "RNA Quality Check",
+          "description": "Assess RNA quality using Bioanalyzer",
+          "status": "completed",
+          "order": 1,
+          "duration": 1800,
+          "dependencies": [],
+          "startedAt": "2024-01-15T08:00:00Z",
+          "completedAt": "2024-01-15T08:30:00Z",
+          "deviceId": "dev-002",
+          "parameters": {"rinThreshold": 7.0}
+        },
+        {
+          "id": "step-007-2",
+          "name": "Library Preparation",
+          "description": "Prepare sequencing libraries",
+          "status": "completed",
+          "order": 2,
+          "duration": 28800,
+          "dependencies": ["step-007-1"],
+          "startedAt": "2024-01-15T08:30:00Z",
+          "completedAt": "2024-01-15T16:30:00Z",
+          "deviceId": "dev-021",
+          "parameters": {"kit": "TruSeq Stranded"}
+        },
+        {
+          "id": "step-007-3",
+          "name": "Library QC",
+          "description": "Quality control of prepared libraries",
+          "status": "completed",
+          "order": 3,
+          "duration": 1800,
+          "dependencies": ["step-007-2"],
+          "startedAt": "2024-01-15T16:30:00Z",
+          "completedAt": "2024-01-15T17:00:00Z",
+          "deviceId": "dev-002",
+          "parameters": {"qpcr": true}
+        },
+        {
+          "id": "step-007-4",
+          "name": "Cluster Generation",
+          "description": "Generate clusters on flow cell",
+          "status": "completed",
+          "order": 4,
+          "duration": 18000,
+          "dependencies": ["step-007-3"],
+          "startedAt": "2024-01-15T20:00:00Z",
+          "completedAt": "2024-01-16T01:00:00Z",
+          "deviceId": "dev-013",
+          "parameters": {"clusterDensity": 220}
+        },
+        {
+          "id": "step-007-5",
+          "name": "Sequencing Run",
+          "description": "Perform paired-end sequencing",
+          "status": "running",
+          "order": 5,
+          "duration": 86400,
+          "dependencies": ["step-007-4"],
+          "startedAt": "2024-01-16T01:00:00Z",
+          "completedAt": null,
+          "deviceId": "dev-013",
+          "parameters": {"readLength": 150, "pairedEnd": true}
+        }
+      ],
+      "logs": [
+        {"timestamp": "2024-01-15T08:00:00Z", "level": "info", "message": "RNA-seq workflow initiated"},
+        {"timestamp": "2024-01-16T01:00:00Z", "level": "info", "message": "Sequencing run in progress"}
+      ]
+    },
+    {
+      "id": "wf-008",
+      "name": "Enzyme Kinetics Analysis",
+      "description": "Michaelis-Menten kinetics determination workflow",
+      "status": "failed",
+      "priority": "medium",
+      "createdAt": "2024-01-11T10:00:00Z",
+      "startedAt": "2024-01-11T11:00:00Z",
+      "completedAt": "2024-01-11T14:30:00Z",
+      "progress": 0,
+      "experimentId": "exp-008",
+      "steps": [
+        {
+          "id": "step-008-1",
+          "name": "Substrate Dilution",
+          "description": "Prepare substrate concentration series",
+          "status": "completed",
+          "order": 1,
+          "duration": 1800,
+          "dependencies": [],
+          "startedAt": "2024-01-11T11:00:00Z",
+          "completedAt": "2024-01-11T11:30:00Z",
+          "deviceId": "dev-005",
+          "parameters": {"dilutionFactor": 2}
+        },
+        {
+          "id": "step-008-2",
+          "name": "Reaction Setup",
+          "description": "Set up enzyme reactions in plate",
+          "status": "completed",
+          "order": 2,
+          "duration": 1800,
+          "dependencies": ["step-008-1"],
+          "startedAt": "2024-01-11T11:30:00Z",
+          "completedAt": "2024-01-11T12:00:00Z",
+          "deviceId": "dev-005",
+          "parameters": {"enzymeConc": 0.1}
+        },
+        {
+          "id": "step-008-3",
+          "name": "Kinetic Measurement",
+          "description": "Measure reaction kinetics over time",
+          "status": "failed",
+          "order": 3,
+          "duration": 7200,
+          "dependencies": ["step-008-2"],
+          "startedAt": "2024-01-11T12:00:00Z",
+          "completedAt": "2024-01-11T14:30:00Z",
+          "deviceId": "dev-014",
+          "parameters": {"readInterval": 30}
+        }
+      ],
+      "logs": [
+        {"timestamp": "2024-01-11T11:00:00Z", "level": "info", "message": "Kinetics workflow started"},
+        {"timestamp": "2024-01-11T14:30:00Z", "level": "error", "message": "Spectrophotometer failure - workflow aborted"}
+      ]
+    },
+    {
+      "id": "wf-009",
+      "name": "Immune Cell Profiling",
+      "description": "Multi-parameter flow cytometry workflow for immune profiling",
+      "status": "completed",
+      "priority": "high",
+      "createdAt": "2024-01-09T09:00:00Z",
+      "startedAt": "2024-01-09T10:00:00Z",
+      "completedAt": "2024-01-09T15:00:00Z",
+      "progress": 100,
+      "experimentId": "exp-009",
+      "steps": [
+        {
+          "id": "step-009-1",
+          "name": "Panel Staining",
+          "description": "Stain cells with antibody panel",
+          "status": "completed",
+          "order": 1,
+          "duration": 3600,
+          "dependencies": [],
+          "startedAt": "2024-01-09T10:00:00Z",
+          "completedAt": "2024-01-09T11:00:00Z",
+          "deviceId": "dev-002",
+          "parameters": {"panel": "immune-12-color"}
+        },
+        {
+          "id": "step-009-2",
+          "name": "Acquisition",
+          "description": "Acquire data on flow cytometer",
+          "status": "completed",
+          "order": 2,
+          "duration": 10800,
+          "dependencies": ["step-009-1"],
+          "startedAt": "2024-01-09T11:00:00Z",
+          "completedAt": "2024-01-09T14:00:00Z",
+          "deviceId": "dev-015",
+          "parameters": {"events": 100000}
+        },
+        {
+          "id": "step-009-3",
+          "name": "Data Analysis",
+          "description": "Analyze flow cytometry data",
+          "status": "completed",
+          "order": 3,
+          "duration": 3600,
+          "dependencies": ["step-009-2"],
+          "startedAt": "2024-01-09T14:00:00Z",
+          "completedAt": "2024-01-09T15:00:00Z",
+          "deviceId": null,
+          "parameters": {"software": "FlowJo"}
+        }
+      ],
+      "logs": [
+        {"timestamp": "2024-01-09T10:00:00Z", "level": "info", "message": "Immune profiling workflow started"},
+        {"timestamp": "2024-01-09T15:00:00Z", "level": "info", "message": "Analysis complete - 8 populations identified"}
+      ]
+    },
+    {
+      "id": "wf-010",
+      "name": "Western Blot Protocol",
+      "description": "Complete western blot workflow from gel to image",
+      "status": "pending",
+      "priority": "low",
+      "createdAt": "2024-01-16T14:00:00Z",
+      "startedAt": null,
+      "completedAt": null,
+      "progress": 0,
+      "experimentId": "exp-010",
+      "steps": [
+        {
+          "id": "step-010-1",
+          "name": "Gel Electrophoresis",
+          "description": "Separate proteins by SDS-PAGE",
+          "status": "pending",
+          "order": 1,
+          "duration": 7200,
+          "dependencies": [],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-002",
+          "parameters": {"gelPercent": 10}
+        },
+        {
+          "id": "step-010-2",
+          "name": "Transfer",
+          "description": "Transfer proteins to membrane",
+          "status": "pending",
+          "order": 2,
+          "duration": 3600,
+          "dependencies": ["step-010-1"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-002",
+          "parameters": {"transferType": "wet"}
+        },
+        {
+          "id": "step-010-3",
+          "name": "Blocking",
+          "description": "Block membrane with BSA",
+          "status": "pending",
+          "order": 3,
+          "duration": 3600,
+          "dependencies": ["step-010-2"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": null,
+          "parameters": {"blocker": "5% BSA"}
+        },
+        {
+          "id": "step-010-4",
+          "name": "Antibody Incubation",
+          "description": "Incubate with primary and secondary antibodies",
+          "status": "pending",
+          "order": 4,
+          "duration": 14400,
+          "dependencies": ["step-010-3"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": null,
+          "parameters": {"primary": "anti-p53"}
+        },
+        {
+          "id": "step-010-5",
+          "name": "Imaging",
+          "description": "Detect chemiluminescence signal",
+          "status": "pending",
+          "order": 5,
+          "duration": 1800,
+          "dependencies": ["step-010-4"],
+          "startedAt": null,
+          "completedAt": null,
+          "deviceId": "dev-010",
+          "parameters": {"exposure": 300}
+        }
+      ],
+      "logs": []
+    }
+  ]
+}

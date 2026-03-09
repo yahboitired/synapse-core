@@ -1,0 +1,340 @@
+{
+  "users": [
+    {
+      "id": "user-001",
+      "name": "Dr. Sarah Chen",
+      "email": "s.chen@synapsecore.org",
+      "role": "principal_investigator",
+      "department": "Molecular Biology",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+      "status": "active",
+      "createdAt": "2023-06-15T08:00:00Z",
+      "lastLogin": "2024-01-16T09:30:00Z",
+      "permissions": ["read", "write", "delete", "admin"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": true,
+          "experimentComplete": true,
+          "deviceAlerts": true
+        },
+        "theme": "light",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 45,
+        "experimentsCompleted": 42,
+        "publications": 12,
+        "citations": 234
+      }
+    },
+    {
+      "id": "user-002",
+      "name": "Dr. Michael Rodriguez",
+      "email": "m.rodriguez@synapsecore.org",
+      "role": "senior_scientist",
+      "department": "Structural Biology",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Michael",
+      "status": "active",
+      "createdAt": "2023-07-20T10:00:00Z",
+      "lastLogin": "2024-01-16T08:15:00Z",
+      "permissions": ["read", "write", "delete"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": false,
+          "experimentComplete": true,
+          "deviceAlerts": true
+        },
+        "theme": "dark",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 38,
+        "experimentsCompleted": 35,
+        "publications": 8,
+        "citations": 156
+      }
+    },
+    {
+      "id": "user-003",
+      "name": "Dr. Emily Watson",
+      "email": "e.watson@synapsecore.org",
+      "role": "senior_scientist",
+      "department": "Drug Discovery",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Emily",
+      "status": "active",
+      "createdAt": "2023-08-05T09:00:00Z",
+      "lastLogin": "2024-01-16T10:45:00Z",
+      "permissions": ["read", "write", "delete"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": true,
+          "experimentComplete": true,
+          "deviceAlerts": false
+        },
+        "theme": "light",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 52,
+        "experimentsCompleted": 48,
+        "publications": 15,
+        "citations": 312
+      }
+    },
+    {
+      "id": "user-004",
+      "name": "Dr. James Park",
+      "email": "j.park@synapsecore.org",
+      "role": "research_scientist",
+      "department": "Proteomics",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=James",
+      "status": "active",
+      "createdAt": "2023-09-12T11:00:00Z",
+      "lastLogin": "2024-01-16T07:20:00Z",
+      "permissions": ["read", "write"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": true,
+          "experimentComplete": true,
+          "deviceAlerts": true
+        },
+        "theme": "dark",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 28,
+        "experimentsCompleted": 26,
+        "publications": 5,
+        "citations": 78
+      }
+    },
+    {
+      "id": "user-005",
+      "name": "Dr. Lisa Thompson",
+      "email": "l.thompson@synapsecore.org",
+      "role": "research_scientist",
+      "department": "Cell Biology",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa",
+      "status": "active",
+      "createdAt": "2023-10-01T08:30:00Z",
+      "lastLogin": "2024-01-15T16:00:00Z",
+      "permissions": ["read", "write"],
+      "preferences": {
+        "notifications": {
+          "email": false,
+          "push": true,
+          "experimentComplete": true,
+          "deviceAlerts": true
+        },
+        "theme": "light",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 31,
+        "experimentsCompleted": 29,
+        "publications": 6,
+        "citations": 92
+      }
+    },
+    {
+      "id": "user-006",
+      "name": "Dr. David Kim",
+      "email": "d.kim@synapsecore.org",
+      "role": "postdoc",
+      "department": "Genomics",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=David",
+      "status": "active",
+      "createdAt": "2023-11-15T09:00:00Z",
+      "lastLogin": "2024-01-16T06:45:00Z",
+      "permissions": ["read", "write"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": true,
+          "experimentComplete": true,
+          "deviceAlerts": false
+        },
+        "theme": "dark",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 22,
+        "experimentsCompleted": 20,
+        "publications": 3,
+        "citations": 45
+      }
+    },
+    {
+      "id": "user-007",
+      "name": "Dr. Anna Schmidt",
+      "email": "a.schmidt@synapsecore.org",
+      "role": "postdoc",
+      "department": "Biochemistry",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Anna",
+      "status": "active",
+      "createdAt": "2023-12-01T10:00:00Z",
+      "lastLogin": "2024-01-16T11:30:00Z",
+      "permissions": ["read", "write"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": false,
+          "experimentComplete": true,
+          "deviceAlerts": true
+        },
+        "theme": "light",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 18,
+        "experimentsCompleted": 16,
+        "publications": 2,
+        "citations": 28
+      }
+    },
+    {
+      "id": "user-008",
+      "name": "Dr. Robert Martinez",
+      "email": "r.martinez@synapsecore.org",
+      "role": "research_scientist",
+      "department": "Immunology",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Robert",
+      "status": "active",
+      "createdAt": "2023-08-20T09:00:00Z",
+      "lastLogin": "2024-01-16T08:00:00Z",
+      "permissions": ["read", "write"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": true,
+          "experimentComplete": true,
+          "deviceAlerts": true
+        },
+        "theme": "dark",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 35,
+        "experimentsCompleted": 33,
+        "publications": 7,
+        "citations": 134
+      }
+    },
+    {
+      "id": "user-009",
+      "name": "Dr. Jennifer Lee",
+      "email": "j.lee@synapsecore.org",
+      "role": "postdoc",
+      "department": "Molecular Biology",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Jennifer",
+      "status": "active",
+      "createdAt": "2024-01-05T08:00:00Z",
+      "lastLogin": "2024-01-16T09:00:00Z",
+      "permissions": ["read", "write"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": true,
+          "experimentComplete": true,
+          "deviceAlerts": false
+        },
+        "theme": "light",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 12,
+        "experimentsCompleted": 10,
+        "publications": 1,
+        "citations": 12
+      }
+    },
+    {
+      "id": "user-010",
+      "name": "Dr. Thomas Anderson",
+      "email": "t.anderson@synapsecore.org",
+      "role": "research_scientist",
+      "department": "Chemical Biology",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Thomas",
+      "status": "active",
+      "createdAt": "2023-07-10T10:00:00Z",
+      "lastLogin": "2024-01-16T07:00:00Z",
+      "permissions": ["read", "write"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": true,
+          "experimentComplete": true,
+          "deviceAlerts": true
+        },
+        "theme": "dark",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 41,
+        "experimentsCompleted": 38,
+        "publications": 9,
+        "citations": 178
+      }
+    },
+    {
+      "id": "user-011",
+      "name": "Maria Garcia",
+      "email": "m.garcia@synapsecore.org",
+      "role": "lab_manager",
+      "department": "Operations",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Maria",
+      "status": "active",
+      "createdAt": "2023-06-01T08:00:00Z",
+      "lastLogin": "2024-01-16T08:30:00Z",
+      "permissions": ["read", "write", "delete", "admin"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": true,
+          "experimentComplete": false,
+          "deviceAlerts": true
+        },
+        "theme": "light",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 5,
+        "experimentsCompleted": 5,
+        "publications": 0,
+        "citations": 0
+      }
+    },
+    {
+      "id": "user-012",
+      "name": "Alex Johnson",
+      "email": "a.johnson@synapsecore.org",
+      "role": "research_assistant",
+      "department": "Molecular Biology",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
+      "status": "active",
+      "createdAt": "2023-09-01T09:00:00Z",
+      "lastLogin": "2024-01-15T17:00:00Z",
+      "permissions": ["read", "write"],
+      "preferences": {
+        "notifications": {
+          "email": true,
+          "push": false,
+          "experimentComplete": true,
+          "deviceAlerts": false
+        },
+        "theme": "light",
+        "language": "en"
+      },
+      "stats": {
+        "experimentsCreated": 15,
+        "experimentsCompleted": 14,
+        "publications": 1,
+        "citations": 8
+      }
+    }
+  ]
+}

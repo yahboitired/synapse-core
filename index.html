@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYNAPSE CORE | Where Intelligence Meets Automation</title>
+  <meta name="description" content="Next-generation scientific research laboratory management platform">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { 50: '#FFFBF5', 100: '#F9F5EF', 200: '#F2EEE6', 300: '#E8E4DC', 400: '#D4D0C8' },
+            gold: { light: '#D4AF37', DEFAULT: '#C9A227', dark: '#B8941F', muted: '#C4B7A6' },
+            charcoal: { 400: '#6B6B6B', 500: '#4A4A4A', 600: '#3D3D3D', 700: '#2D2D2D', 800: '#1F1F1F' },
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(180deg, #FFFBF5 0%, #F9F5EF 100%);
+      color: #2D2D2D;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    .premium-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(212, 175, 55, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .premium-card:hover {
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(212, 175, 55, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #D4AF37 0%, #C9A227 50%, #B8941F 100%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.4);
+    }
+
+    .gold-btn:active {
+      transform: translateY(0);
+    }
+
+    .outline-btn {
+      background: transparent;
+      color: #C9A227;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .outline-btn:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    .nav-item {
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #4A4A4A;
+    }
+
+    .nav-item:hover {
+      background: rgba(212, 175, 55, 0.1);
+      color: #C9A227;
+    }
+
+    .nav-item.active {
+      background: rgba(212, 175, 55, 0.15);
+      color: #C9A227;
+      font-weight: 500;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-content {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-active { background: rgba(34, 197, 94, 0.15); color: #16a34a; }
+    .status-pending { background: rgba(251, 191, 36, 0.15); color: #d97706; }
+    .status-completed { background: rgba(59, 130, 246, 0.15); color: #2563eb; }
+    .status-paused { background: rgba(156, 163, 175, 0.15); color: #6b7280; }
+
+    .table-row {
+      transition: all 0.2s ease;
+    }
+
+    .table-row:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .icon-btn {
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .icon-btn.delete:hover {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(212, 175, 55, 0.2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #D4AF37, #C9A227);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 16px 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 2000;
+      animation: slideIn 0.3s ease;
+    }
+
+    .notification.show { display: flex; }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .chart-bar {
+      transition: all 0.3s ease;
+    }
+
+    .chart-bar:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Notification Toast -->
+  <div id="notification" class="notification">
+    <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+    <span id="notificationText">Operation successful</span>
+  </div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white/80 backdrop-blur-xl border-r border-gold/10 fixed h-full z-10">
+      <div class="p-6">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-light to-gold-dark flex items-center justify-center">
+            <i data-lucide="brain-circuit" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h1 class="font-serif text-lg font-semibold text-charcoal-700">SYNAPSE</h1>
+            <p class="text-xs text-charcoal-400 tracking-wider">CORE</p>
+          </div>
+        </div>
+
+        <nav class="space-y-1">
+          <div class="nav-item active" onclick="showSection('dashboard')">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span class="text-sm">Dashboard</span>
+          </div>
+          <div class="nav-item" onclick="showSection('experiments')">
+            <i data-lucide="flask-conical" class="w-4 h-4"></i>
+            <span class="text-sm">Experiments</span>
+          </div>
+          <div class="nav-item" onclick="showSection('devices')">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+            <span class="text-sm">Devices</span>
+          </div>
+          <div class="nav-item" onclick="showSection('workflows')">
+            <i data-lucide="workflow" class="w-4 h-4"></i>
+            <span class="text-sm">Workflows</span>
+          </div>
+          <div class="nav-item" onclick="showSection('users')">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span class="text-sm">Team</span>
+          </div>
+          <div class="nav-item" onclick="showSection('analytics')">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span class="text-sm">Analytics</span>
+          </div>
+        </nav>
+      </div>
+
+      <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gold/10">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-cream-100/50">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-gold-light to-gold-dark flex items-center justify-center text-white text-xs font-medium">
+            AD
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-charcoal-700 truncate">Admin User</p>
+            <p class="text-xs text-charcoal-400">admin@synapse.io</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 p-8">
+      <!-- Header -->
+      <header class="flex items-center justify-between mb-8">
+        <div>
+          <h2 id="pageTitle" class="font-serif text-2xl font-semibold text-charcoal-700">Dashboard Overview</h2>
+          <p class="text-sm text-charcoal-400 mt-1">Welcome back to your research command center</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-charcoal-400"></i>
+            <input type="text" id="globalSearch" placeholder="Search..." class="form-input pl-10 w-64" oninput="handleSearch(this.value)">
+          </div>
+          <button class="icon-btn relative" onclick="showNotifications()">
+            <i data-lucide="bell" class="w-5 h-5 text-charcoal-500"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-white text-xs flex items-center justify-center">3</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="section active">
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500/20 to-blue-600/20 flex items-center justify-center">
+                <i data-lucide="flask-conical" class="w-5 h-5 text-blue-600"></i>
+              </div>
+              <span class="text-xs text-green-600 font-medium flex items-center gap-1">
+                <i data-lucide="trending-up" class="w-3 h-3"></i> +12%
+              </span>
+            </div>
+            <p class="text-2xl font-semibold text-charcoal-700" id="statExperiments">24</p>
+            <p class="text-sm text-charcoal-400">Active Experiments</p>
+          </div>
+
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500/20 to-purple-600/20 flex items-center justify-center">
+                <i data-lucide="cpu" class="w-5 h-5 text-purple-600"></i>
+              </div>
+              <span class="text-xs text-green-600 font-medium flex items-center gap-1">
+                <i data-lucide="trending-up" class="w-3 h-3"></i> +5%
+              </span>
+            </div>
+            <p class="text-2xl font-semibold text-charcoal-700" id="statDevices">18</p>
+            <p class="text-sm text-charcoal-400">Connected Devices</p>
+          </div>
+
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center">
+                <i data-lucide="workflow" class="w-5 h-5 text-amber-600"></i>
+              </div>
+              <span class="text-xs text-green-600 font-medium flex items-center gap-1">
+                <i data-lucide="trending-up" class="w-3 h-3"></i> +8%
+              </span>
+            </div>
+            <p class="text-2xl font-semibold text-charcoal-700" id="statWorkflows">42</p>
+            <p class="text-sm text-charcoal-400">Active Workflows</p>
+          </div>
+
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500/20 to-green-600/20 flex items-center justify-center">
+                <i data-lucide="users" class="w-5 h-5 text-green-600"></i>
+              </div>
+              <span class="text-xs text-charcoal-400 font-medium">Total</span>
+            </div>
+            <p class="text-2xl font-semibold text-charcoal-700" id="statUsers">16</p>
+            <p class="text-sm text-charcoal-400">Team Members</p>
+          </div>
+        </div>
+
+        <!-- Recent Activity & Quick Actions -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="premium-card p-6 lg:col-span-2">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-serif text-lg font-semibold text-charcoal-700">Recent Activity</h3>
+              <button class="text-sm text-gold hover:underline" onclick="showSection('experiments')">View All</button>
+            </div>
+            <div id="recentActivity" class="space-y-4">
+              <!-- Activity items will be populated by JS -->
+            </div>
+          </div>
+
+          <div class="premium-card p-6">
+            <h3 class="font-serif text-lg font-semibold text-charcoal-700 mb-6">Quick Actions</h3>
+            <div class="space-y-3">
+              <button onclick="openModal('experiment')" class="w-full flex items-center gap-3 p-4 rounded-xl border border-gold/20 hover:bg-gold/5 transition-all text-left">
+                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                  <i data-lucide="plus" class="w-5 h-5 text-blue-600"></i>
+                </div>
+                <div>
+                  <p class="font-medium text-charcoal-700">New Experiment</p>
+                  <p class="text-xs text-charcoal-400">Start a new research project</p>
+                </div>
+              </button>
+              <button onclick="openModal('device')" class="w-full flex items-center gap-3 p-4 rounded-xl border border-gold/20 hover:bg-gold/5 transition-all text-left">
+                <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                  <i data-lucide="plus" class="w-5 h-5 text-purple-600"></i>
+                </div>
+                <div>
+                  <p class="font-medium text-charcoal-700">Add Device</p>
+                  <p class="text-xs text-charcoal-400">Connect new equipment</p>
+                </div>
+              </button>
+              <button onclick="openModal('workflow')" class="w-full flex items-center gap-3 p-4 rounded-xl border border-gold/20 hover:bg-gold/5 transition-all text-left">
+                <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
+                  <i data-lucide="plus" class="w-5 h-5 text-amber-600"></i>
+                </div>
+                <div>
+                  <p class="font-medium text-charcoal-700">Create Workflow</p>
+                  <p class="text-xs text-charcoal-400">Design automation pipeline</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experiments Section -->
+      <section id="experiments" class="section">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-4">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-charcoal-400"></i>
+              <input type="text" id="experimentSearch" placeholder="Search experiments..." class="form-input pl-10 w-64" oninput="filterExperiments(this.value)">
+            </div>
+            <select id="experimentFilter" class="form-input w-40" onchange="filterExperimentsByStatus(this.value)">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <button class="gold-btn flex items-center gap-2" onclick="openModal('experiment')">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            New Experiment
+          </button>
+        </div>
+
+        <div class="premium-card overflow-hidden">
+          <table class="w-full">
+            <thead class="bg-cream-100/50">
+              <tr>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Experiment</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Researcher</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Status</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Progress</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Due Date</th>
+                <th class="text-right py-4 px-6 text-sm font-medium text-charcoal-500">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="experimentsTable">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Devices Section -->
+      <section id="devices" class="section">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-4">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-charcoal-400"></i>
+              <input type="text" id="deviceSearch" placeholder="Search devices..." class="form-input pl-10 w-64" oninput="filterDevices(this.value)">
+            </div>
+            <select id="deviceFilter" class="form-input w-40" onchange="filterDevicesByStatus(this.value)">
+              <option value="all">All Status</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </div>
+          <button class="gold-btn flex items-center gap-2" onclick="openModal('device')">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Add Device
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="devicesGrid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Workflows Section -->
+      <section id="workflows" class="section">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-4">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-charcoal-400"></i>
+              <input type="text" id="workflowSearch" placeholder="Search workflows..." class="form-input pl-10 w-64" oninput="filterWorkflows(this.value)">
+            </div>
+            <select id="workflowFilter" class="form-input w-40" onchange="filterWorkflowsByStatus(this.value)">
+              <option value="all">All Status</option>
+              <option value="running">Running</option>
+              <option value="paused">Paused</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <button class="gold-btn flex items-center gap-2" onclick="openModal('workflow')">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Create Workflow
+          </button>
+        </div>
+
+        <div class="space-y-4" id="workflowsList">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Users Section -->
+      <section id="users" class="section">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-4">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-charcoal-400"></i>
+              <input type="text" id="userSearch" placeholder="Search team members..." class="form-input pl-10 w-64" oninput="filterUsers(this.value)">
+            </div>
+            <select id="userFilter" class="form-input w-40" onchange="filterUsersByRole(this.value)">
+              <option value="all">All Roles</option>
+              <option value="admin">Admin</option>
+              <option value="researcher">Researcher</option>
+              <option value="technician">Technician</option>
+            </select>
+          </div>
+          <button class="gold-btn flex items-center gap-2" onclick="openModal('user')">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Add Member
+          </button>
+        </div>
+
+        <div class="premium-card overflow-hidden">
+          <table class="w-full">
+            <thead class="bg-cream-100/50">
+              <tr>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Member</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Role</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Department</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Status</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-charcoal-500">Experiments</th>
+                <th class="text-right py-4 px-6 text-sm font-medium text-charcoal-500">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Analytics Section -->
+      <section id="analytics" class="section">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div class="premium-card p-6">
+            <h3 class="font-serif text-lg font-semibold text-charcoal-700 mb-6">Experiment Completion Rate</h3>
+            <div class="h-64 flex items-end justify-around gap-4" id="completionChart">
+              <!-- Chart bars populated by JS -->
+            </div>
+            <div class="flex justify-around mt-4 text-xs text-charcoal-400">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            </div>
+          </div>
+
+          <div class="premium-card p-6">
+            <h3 class="font-serif text-lg font-semibold text-charcoal-700 mb-6">Device Utilization</h3>
+            <div class="space-y-4" id="deviceUtilization">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="premium-card p-6">
+          <h3 class="font-serif text-lg font-semibold text-charcoal-700 mb-6">Workflow Performance</h3>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="text-center p-4 rounded-xl bg-cream-100/50">
+              <p class="text-3xl font-semibold text-charcoal-700">94%</p>
+              <p class="text-sm text-charcoal-400 mt-1">Success Rate</p>
+            </div>
+            <div class="text-center p-4 rounded-xl bg-cream-100/50">
+              <p class="text-3xl font-semibold text-charcoal-700">2.3m</p>
+              <p class="text-sm text-charcoal-400 mt-1">Avg Duration</p>
+            </div>
+            <div class="text-center p-4 rounded-xl bg-cream-100/50">
+              <p class="text-3xl font-semibold text-charcoal-700">1,247</p>
+              <p class="text-sm text-charcoal-400 mt-1">Total Runs</p>
+            </div>
+            <div class="text-center p-4 rounded-xl bg-cream-100/50">
+              <p class="text-3xl font-semibold text-charcoal-700">99.9%</p>
+              <p class="text-sm text-charcoal-400 mt-1">Uptime</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="modalOverlay" class="modal-overlay" onclick="closeModal(event)">
+    <!-- Experiment Modal -->
+    <div id="experimentModal" class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-serif text-xl font-semibold text-charcoal-700" id="experimentModalTitle">New Experiment</h3>
+        <button class="icon-btn" onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="experimentForm" onsubmit="saveExperiment(event)">
+        <input type="hidden" id="experimentId">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Experiment Name</label>
+            <input type="text" id="experimentName" class="form-input" placeholder="e.g., Protein Folding Analysis" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Researcher</label>
+            <select id="experimentResearcher" class="form-input" required>
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-charcoal-600 mb-2">Status</label>
+              <select id="experimentStatus" class="form-input">
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-charcoal-600 mb-2">Progress (%)</label>
+              <input type="number" id="experimentProgress" class="form-input" min="0" max="100" value="0">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Due Date</label>
+            <input type="date" id="experimentDueDate" class="form-input" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Description</label>
+            <textarea id="experimentDescription" class="form-input" rows="3" placeholder="Brief description of the experiment..."></textarea>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button type="button" class="outline-btn flex-1" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="gold-btn flex-1">Save Experiment</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Device Modal -->
+    <div id="deviceModal" class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-serif text-xl font-semibold text-charcoal-700" id="deviceModalTitle">Add Device</h3>
+        <button class="icon-btn" onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="deviceForm" onsubmit="saveDevice(event)">
+        <input type="hidden" id="deviceId">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Device Name</label>
+            <input type="text" id="deviceName" class="form-input" placeholder="e.g., Spectrometer X-5000" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Device Type</label>
+            <select id="deviceType" class="form-input">
+              <option value="spectrometer">Spectrometer</option>
+              <option value="microscope">Microscope</option>
+              <option value="centrifuge">Centrifuge</option>
+              <option value="analyzer">Analyzer</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Status</label>
+            <select id="deviceStatus" class="form-input">
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Location</label>
+            <input type="text" id="deviceLocation" class="form-input" placeholder="e.g., Lab Room 302">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Last Calibration</label>
+            <input type="date" id="deviceCalibration" class="form-input">
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button type="button" class="outline-btn flex-1" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="gold-btn flex-1">Save Device</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Workflow Modal -->
+    <div id="workflowModal" class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-serif text-xl font-semibold text-charcoal-700" id="workflowModalTitle">Create Workflow</h3>
+        <button class="icon-btn" onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="workflowForm" onsubmit="saveWorkflow(event)">
+        <input type="hidden" id="workflowId">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Workflow Name</label>
+            <input type="text" id="workflowName" class="form-input" placeholder="e.g., Sample Processing Pipeline" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Status</label>
+            <select id="workflowStatus" class="form-input">
+              <option value="running">Running</option>
+              <option value="paused">Paused</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Progress (%)</label>
+            <input type="number" id="workflowProgress" class="form-input" min="0" max="100" value="0">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Description</label>
+            <textarea id="workflowDescription" class="form-input" rows="3" placeholder="Describe the workflow steps..."></textarea>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button type="button" class="outline-btn flex-1" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="gold-btn flex-1">Save Workflow</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- User Modal -->
+    <div id="userModal" class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-serif text-xl font-semibold text-charcoal-700" id="userModalTitle">Add Team Member</h3>
+        <button class="icon-btn" onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="userForm" onsubmit="saveUser(event)">
+        <input type="hidden" id="userId">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Full Name</label>
+            <input type="text" id="userName" class="form-input" placeholder="e.g., Dr. Sarah Chen" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Email</label>
+            <input type="email" id="userEmail" class="form-input" placeholder="sarah@synapse.io" required>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-charcoal-600 mb-2">Role</label>
+              <select id="userRole" class="form-input">
+                <option value="admin">Admin</option>
+                <option value="researcher">Researcher</option>
+                <option value="technician">Technician</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-charcoal-600 mb-2">Department</label>
+              <select id="userDepartment" class="form-input">
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="Engineering">Engineering</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-charcoal-600 mb-2">Status</label>
+            <select id="userStatus" class="form-input">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button type="button" class="outline-btn flex-1" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="gold-btn flex-1">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Data Store
+    let store = {
+      experiments: [],
+      devices: [],
+      workflows: [],
+      users: []
+    };
+
+    // Load data from localStorage or use defaults
+    function loadData() {
+      const saved = localStorage.getItem('synapseCoreData');
+      if (saved) {
+        store = JSON.parse(saved);
+      } else {
+        // Default data
+        store = {
+          experiments: [
+            { id: 'exp1', name: 'Protein Folding Analysis', researcher: 'Dr. Sarah Chen', status: 'active', progress: 75, dueDate: '2024-03-15', description: 'Analyzing protein folding patterns under various conditions' },
+            { id: 'exp2', name: 'Quantum Dot Synthesis', researcher: 'Dr. Michael Park', status: 'pending', progress: 30, dueDate: '2024-03-20', description: 'Synthesizing quantum dots for optoelectronic applications' },
+            { id: 'exp3', name: 'Cell Culture Growth', researcher: 'Dr. Emily Watson', status: 'completed', progress: 100, dueDate: '2024-02-28', description: 'Monitoring cell culture growth rates' },
+            { id: 'exp4', name: 'DNA Sequencing', researcher: 'Dr. James Liu', status: 'active', progress: 45, dueDate: '2024-03-25', description: 'Next-generation DNA sequencing project' },
+          ],
+          devices: [
+            { id: 'dev1', name: 'Spectrometer X-5000', type: 'spectrometer', status: 'online', location: 'Lab Room 302', calibration: '2024-02-01' },
+            { id: 'dev2', name: 'Electron Microscope', type: 'microscope', status: 'online', location: 'Lab Room 305', calibration: '2024-01-15' },
+            { id: 'dev3', name: 'Centrifuge Pro', type: 'centrifuge', status: 'maintenance', location: 'Lab Room 301', calibration: '2023-12-20' },
+            { id: 'dev4', name: 'Mass Analyzer', type: 'analyzer', status: 'offline', location: 'Lab Room 304', calibration: '2024-02-10' },
+            { id: 'dev5', name: 'Flow Cytometer', type: 'analyzer', status: 'online', location: 'Lab Room 303', calibration: '2024-01-28' },
+          ],
+          workflows: [
+            { id: 'wf1', name: 'Sample Processing Pipeline', status: 'running', progress: 82, description: 'Automated sample processing and analysis workflow' },
+            { id: 'wf2', name: 'Data Collection Agent', status: 'running', progress: 65, description: 'Continuous data collection from all active devices' },
+            { id: 'wf3', name: 'Quality Control Check', status: 'paused', progress: 40, description: 'Automated quality control validation' },
+            { id: 'wf4', name: 'Report Generation', status: 'completed', progress: 100, description: 'Weekly report generation and distribution' },
+          ],
+          users: [
+            { id: 'usr1', name: 'Dr. Sarah Chen', email: 'sarah@synapse.io', role: 'admin', department: 'Biology', status: 'active', experiments: 5 },
+            { id: 'usr2', name: 'Dr. Michael Park', email: 'michael@synapse.io', role: 'researcher', department: 'Chemistry', status: 'active', experiments: 3 },
+            { id: 'usr3', name: 'Dr. Emily Watson', email: 'emily@synapse.io', role: 'researcher', department: 'Biology', status: 'active', experiments: 4 },
+            { id: 'usr4', name: 'Dr. James Liu', email: 'james@synapse.io', role: 'technician', department: 'Physics', status: 'inactive', experiments: 2 },
+            { id: 'usr5', name: 'Dr. Anna Rodriguez', email: 'anna@synapse.io', role: 'researcher', department: 'Engineering', status: 'active', experiments: 6 },
+          ]
+        };
+        saveData();
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem('synapseCoreData', JSON.stringify(store));
+    }
+
+    // Navigation
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      event.currentTarget.classList.add('active');
+      
+      const titles = {
+        dashboard: 'Dashboard Overview',
+        experiments: 'Experiments',
+        devices: 'Device Management',
+        workflows: 'Workflow Automation',
+        users: 'Team Members',
+        analytics: 'Analytics & Insights'
+      };
+      document.getElementById('pageTitle').textContent = titles[sectionId];
+      
+      // Refresh data display
+      renderAll();
+    }
+
+    // Modal Functions
+    function openModal(type, id = null) {
+      const overlay = document.getElementById('modalOverlay');
+      const modals = ['experimentModal', 'deviceModal', 'workflowModal', 'userModal'];
+      modals.forEach(m => document.getElementById(m).style.display = 'none');
+      
+      document.getElementById(type + 'Modal').style.display = 'block';
+      overlay.classList.add('active');
+      
+      // Populate researcher dropdown for experiments
+      if (type === 'experiment') {
+        const select = document.getElementById('experimentResearcher');
+        select.innerHTML = store.users.map(u => `<option value="${u.name}">${u.name}</option>`).join('');
+      }
+      
+      if (id) {
+        // Edit mode - populate form
+        const item = store[type + 's'].find(x => x.id === id);
+        if (item) {
+          document.getElementById(type + 'ModalTitle').textContent = 'Edit ' + type.charAt(0).toUpperCase() + type.slice(1);
+          document.getElementById(type + 'Id').value = item.id;
+          Object.keys(item).forEach(key => {
+            const el = document.getElementById(type + key.charAt(0).toUpperCase() + key.slice(1));
+            if (el) el.value = item[key];
+          });
+        }
+      } else {
+        // Create mode - clear form
+        document.getElementById(type + 'ModalTitle').textContent = type === 'user' ? 'Add Team Member' : 
+          type === 'experiment' ? 'New Experiment' : 
+          type === 'device' ? 'Add Device' : 'Create Workflow';
+        document.getElementById(type + 'Form').reset();
+        document.getElementById(type + 'Id').value = '';
+        // Set default dates
+        if (type === 'experiment') {
+          document.getElementById('experimentDueDate').value = new Date().toISOString().split('T')[0];
+        }
+      }
+    }
+
+    function closeModal(e) {
+      if (!e || e.target.id === 'modalOverlay') {
+        document.getElementById('modalOverlay').classList.remove('active');
+      }
+    }
+
+    // CRUD Operations
+    function saveExperiment(e) {
+      e.preventDefault();
+      const id = document.getElementById('experimentId').value;
+      const data = {
+        id: id || 'exp' + Date.now(),
+        name: document.getElementById('experimentName').value,
+        researcher: document.getElementById('experimentResearcher').value,
+        status: document.getElementById('experimentStatus').value,
+        progress: parseInt(document.getElementById('experimentProgress').value),
+        dueDate: document.getElementById('experimentDueDate').value,
+        description: document.getElementById('experimentDescription').value
+      };
+      
+      if (id) {
+        const idx = store.experiments.findIndex(x => x.id === id);
+        store.experiments[idx] = data;
+        showNotification('Experiment updated successfully');
+      } else {
+        store.experiments.push(data);
+        showNotification('Experiment created successfully');
+      }
+      
+      saveData();
+      closeModal();
+      renderExperiments();
+      updateStats();
+    }
+
+    function saveDevice(e) {
+      e.preventDefault();
+      const id = document.getElementById('deviceId').value;
+      const data = {
+        id: id || 'dev' + Date.now(),
+        name: document.getElementById('deviceName').value,
+        type: document.getElementById('deviceType').value,
+        status: document.getElementById('deviceStatus').value,
+        location: document.getElementById('deviceLocation').value,
+        calibration: document.getElementById('deviceCalibration').value
+      };
+      
+      if (id) {
+        const idx = store.devices.findIndex(x => x.id === id);
+        store.devices[idx] = data;
+        showNotification('Device updated successfully');
+      } else {
+        store.devices.push(data);
+        showNotification('Device added successfully');
+      }
+      
+      saveData();
+      closeModal();
+      renderDevices();
+      updateStats();
+    }
+
+    function saveWorkflow(e) {
+      e.preventDefault();
+      const id = document.getElementById('workflowId').value;
+      const data = {
+        id: id || 'wf' + Date.now(),
+        name: document.getElementById('workflowName').value,
+        status: document.getElementById('workflowStatus').value,
+        progress: parseInt(document.getElementById('workflowProgress').value),
+        description: document.getElementById('workflowDescription').value
+      };
+      
+      if (id) {
+        const idx = store.workflows.findIndex(x => x.id === id);
+        store.workflows[idx] = data;
+        showNotification('Workflow updated successfully');
+      } else {
+        store.workflows.push(data);
+        showNotification('Workflow created successfully');
+      }
+      
+      saveData();
+      closeModal();
+      renderWorkflows();
+      updateStats();
+    }
+
+    function saveUser(e) {
+      e.preventDefault();
+      const id = document.getElementById('userId').value;
+      const data = {
+        id: id || 'usr' + Date.now(),
+        name: document.getElementById('userName').value,
+        email: document.getElementById('userEmail').value,
+        role: document.getElementById('userRole').value,
+        department: document.getElementById('userDepartment').value,
+        status: document.getElementById('userStatus').value,
+        experiments: id ? store.users.find(x => x.id === id)?.experiments || 0 : 0
+      };
+      
+      if (id) {
+        const idx = store.users.findIndex(x => x.id === id);
+        store.users[idx] = data;
+        showNotification('Team member updated successfully');
+      } else {
+        store.users.push(data);
+        showNotification('Team member added successfully');
+      }
+      
+      saveData();
+      closeModal();
+      renderUsers();
+      updateStats();
+    }
+
+    function deleteItem(type, id) {
+      if (confirm('Are you sure you want to delete this ' + type + '?')) {
+        store[type + 's'] = store[type + 's'].filter(x => x.id !== id);
+        saveData();
+        showNotification(type.charAt(0).toUpperCase() + type.slice(1) + ' deleted successfully');
+        renderAll();
+        updateStats();
+      }
+    }
+
+    // Render Functions
+    function renderExperiments(filter = '') {
+      const statusFilter = document.getElementById('experimentFilter')?.value || 'all';
+      let filtered = store.experiments;
+      
+      if (filter) {
+        filtered = filtered.filter(x => x.name.toLowerCase().includes(filter.toLowerCase()));
+      }
+      if (statusFilter !== 'all') {
+        filtered = filtered.filter(x => x.status === statusFilter);
+      }
+      
+      const tbody = document.getElementById('experimentsTable');
+      tbody.innerHTML = filtered.map(exp => `
+        <tr class="table-row border-b border-gold/10">
+          <td class="py-4 px-6">
+            <div>
+              <p class="font-medium text-charcoal-700">${exp.name}</p>
+              <p class="text-xs text-charcoal-400">${exp.description?.substring(0, 50) || ''}...</p>
+            </div>
+          </td>
+          <td class="py-4 px-6 text-sm text-charcoal-600">${exp.researcher}</td>
+          <td class="py-4 px-6"><span class="status-badge status-${exp.status}">${exp.status}</span></td>
+          <td class="py-4 px-6">
+            <div class="w-32">
+              <div class="progress-bar"><div class="progress-fill" style="width: ${exp.progress}%"></div></div>
+              <span class="text-xs text-charcoal-400 mt-1">${exp.progress}%</span>
+            </div>
+          </td>
+          <td class="py-4 px-6 text-sm text-charcoal-600">${exp.dueDate}</td>
+          <td class="py-4 px-6 text-right">
+            <button class="icon-btn" onclick="openModal('experiment', '${exp.id}')"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+            <button class="icon-btn delete" onclick="deleteItem('experiment', '${exp.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderDevices(filter = '') {
+      const statusFilter = document.getElementById('deviceFilter')?.value || 'all';
+      let filtered = store.devices;
+      
+      if (filter) {
+        filtered = filtered.filter(x => x.name.toLowerCase().includes(filter.toLowerCase()));
+      }
+      if (statusFilter !== 'all') {
+        filtered = filtered.filter(x => x.status === statusFilter);
+      }
+      
+      const grid = document.getElementById('devicesGrid');
+      grid.innerHTML = filtered.map(dev => {
+        const statusColors = { online: 'green', offline: 'gray', maintenance: 'amber' };
+        const color = statusColors[dev.status] || 'gray';
+        return `
+          <div class="premium-card p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-${color}-100 flex items-center justify-center">
+                <i data-lucide="cpu" class="w-6 h-6 text-${color}-600"></i>
+              </div>
+              <div class="flex gap-2">
+                <button class="icon-btn" onclick="openModal('device', '${dev.id}')"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+                <button class="icon-btn delete" onclick="deleteItem('device', '${dev.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <h4 class="font-medium text-charcoal-700 mb-1">${dev.name}</h4>
+            <p class="text-sm text-charcoal-400 mb-3 capitalize">${dev.type}</p>
+            <div class="flex items-center gap-4 text-sm">
+              <span class="flex items-center gap-1 text-${color}-600">
+                <span class="w-2 h-2 rounded-full bg-${color}-500"></span>
+                ${dev.status}
+              </span>
+              <span class="text-charcoal-400 flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                ${dev.location}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderWorkflows(filter = '') {
+      const statusFilter = document.getElementById('workflowFilter')?.value || 'all';
+      let filtered = store.workflows;
+      
+      if (filter) {
+        filtered = filtered.filter(x => x.name.toLowerCase().includes(filter.toLowerCase()));
+      }
+      if (statusFilter !== 'all') {
+        filtered = filtered.filter(x => x.status === statusFilter);
+      }
+      
+      const list = document.getElementById('workflowsList');
+      list.innerHTML = filtered.map(wf => {
+        const statusColors = { running: 'green', paused: 'amber', completed: 'blue' };
+        const color = statusColors[wf.status] || 'gray';
+        return `
+          <div class="premium-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-lg bg-${color}-100 flex items-center justify-center">
+                  <i data-lucide="workflow" class="w-5 h-5 text-${color}-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-medium text-charcoal-700">${wf.name}</h4>
+                  <p class="text-sm text-charcoal-400">${wf.description || ''}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="status-badge status-${wf.status === 'running' ? 'active' : wf.status === 'paused' ? 'pending' : 'completed'}">${wf.status}</span>
+                <button class="icon-btn" onclick="openModal('workflow', '${wf.id}')"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+                <button class="icon-btn delete" onclick="deleteItem('workflow', '${wf.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="flex-1 progress-bar h-2"><div class="progress-fill" style="width: ${wf.progress}%"></div></div>
+              <span class="text-sm text-charcoal-500 w-12 text-right">${wf.progress}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderUsers(filter = '') {
+      const roleFilter = document.getElementById('userFilter')?.value || 'all';
+      let filtered = store.users;
+      
+      if (filter) {
+        filtered = filtered.filter(x => x.name.toLowerCase().includes(filter.toLowerCase()));
+      }
+      if (roleFilter !== 'all') {
+        filtered = filtered.filter(x => x.role === roleFilter);
+      }
+      
+      const tbody = document.getElementById('usersTable');
+      tbody.innerHTML = filtered.map(user => `
+        <tr class="table-row border-b border-gold/10">
+          <td class="py-4 px-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-light to-gold-dark flex items-center justify-center text-white text-sm font-medium">
+                ${user.name.split(' ').map(n => n[0]).join('')}
+              </div>
+              <div>
+                <p class="font-medium text-charcoal-700">${user.name}</p>
+                <p class="text-xs text-charcoal-400">${user.email}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-4 px-6"><span class="capitalize text-sm text-charcoal-600">${user.role}</span></td>
+          <td class="py-4 px-6 text-sm text-charcoal-600">${user.department}</td>
+          <td class="py-4 px-6"><span class="status-badge status-${user.status === 'active' ? 'active' : 'paused'}">${user.status}</span></td>
+          <td class="py-4 px-6 text-sm text-charcoal-600">${user.experiments}</td>
+          <td class="py-4 px-6 text-right">
+            <button class="icon-btn" onclick="openModal('user', '${user.id}')"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+            <button class="icon-btn delete" onclick="deleteItem('user', '${user.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderRecentActivity() {
+      const container = document.getElementById('recentActivity');
+      const activities = [
+        { icon: 'flask-conical', color: 'blue', text: 'New experiment "Protein Analysis" created', time: '2 min ago' },
+        { icon: 'cpu', color: 'purple', text: 'Device "Spectrometer X-5000" calibrated', time: '15 min ago' },
+        { icon: 'workflow', color: 'amber', text: 'Workflow "Sample Pipeline" completed', time: '1 hour ago' },
+        { icon: 'users', color: 'green', text: 'Dr. Emily Watson joined the team', time: '3 hours ago' },
+      ];
+      
+      container.innerHTML = activities.map(act => `
+        <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-cream-100/50 transition-all">
+          <div class="w-10 h-10 rounded-lg bg-${act.color}-100 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="${act.icon}" class="w-5 h-5 text-${act.color}-600"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-charcoal-700">${act.text}</p>
+            <p class="text-xs text-charcoal-400">${act.time}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderAnalytics() {
+      // Completion chart
+      const chart = document.getElementById('completionChart');
+      const data = [65, 78, 82, 71, 88, 92];
+      chart.innerHTML = data.map((val, i) => `
+        <div class="flex flex-col items-center gap-2 flex-1">
+          <div class="w-full bg-cream-200 rounded-t-lg relative h-48 overflow-hidden">
+            <div class="absolute bottom-0 w-full bg-gradient-to-t from-gold to-gold-light rounded-t-lg chart-bar" style="height: ${val}%"></div>
+          </div>
+          <span class="text-lg font-semibold text-charcoal-700">${val}%</span>
+        </div>
+      `).join('');
+      
+      // Device utilization
+      const util = document.getElementById('deviceUtilization');
+      const devices = [
+        { name: 'Spectrometer X-5000', usage: 85 },
+        { name: 'Electron Microscope', usage: 72 },
+        { name: 'Centrifuge Pro', usage: 45 },
+        { name: 'Flow Cytometer', usage: 91 },
+      ];
+      util.innerHTML = devices.map(dev => `
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="text-sm text-charcoal-600">${dev.name}</span>
+            <span class="text-sm font-medium text-charcoal-700">${dev.usage}%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width: ${dev.usage}%"></div></div>
+        </div>
+      `).join('');
+    }
+
+    function updateStats() {
+      document.getElementById('statExperiments').textContent = store.experiments.filter(x => x.status === 'active').length;
+      document.getElementById('statDevices').textContent = store.devices.filter(x => x.status === 'online').length;
+      document.getElementById('statWorkflows').textContent = store.workflows.filter(x => x.status === 'running').length;
+      document.getElementById('statUsers').textContent = store.users.length;
+    }
+
+    function renderAll() {
+      renderExperiments();
+      renderDevices();
+      renderWorkflows();
+      renderUsers();
+      renderRecentActivity();
+      renderAnalytics();
+      updateStats();
+    }
+
+    // Filter Functions
+    function filterExperiments(query) { renderExperiments(query); }
+    function filterExperimentsByStatus(status) { renderExperiments(document.getElementById('experimentSearch')?.value || ''); }
+    function filterDevices(query) { renderDevices(query); }
+    function filterDevicesByStatus(status) { renderDevices(document.getElementById('deviceSearch')?.value || ''); }
+    function filterWorkflows(query) { renderWorkflows(query); }
+    function filterWorkflowsByStatus(status) { renderWorkflows(document.getElementById('workflowSearch')?.value || ''); }
+    function filterUsers(query) { renderUsers(query); }
+    function filterUsersByRole(role) { renderUsers(document.getElementById('userSearch')?.value || ''); }
+    function handleSearch(query) {
+      const activeSection = document.querySelector('.section.active').id;
+      if (activeSection === 'experiments') filterExperiments(query);
+      else if (activeSection === 'devices') filterDevices(query);
+      else if (activeSection === 'workflows') filterWorkflows(query);
+      else if (activeSection === 'users') filterUsers(query);
+    }
+
+    // Notification
+    function showNotification(text) {
+      const notif = document.getElementById('notification');
+      document.getElementById('notificationText').textContent = text;
+      notif.classList.add('show');
+      setTimeout(() => notif.classList.remove('show'), 3000);
+    }
+
+    function showNotifications() {
+      showNotification('You have 3 new notifications');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      loadData();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
